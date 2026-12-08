@@ -1,6 +1,6 @@
 # ESA Briefing — PW26_SAS-03 (End Semester Assessment)
 
-Deck: `docs/PES_ESA_DECK.pptx` (42 slides, about 106 MB with three embedded videos; on the
+Deck: `docs/PES_ESA_DECK.pptx` (42 slides, about 76 MB with three embedded videos; on the
 Desktop as `5_ESA_Deck.pptx`). Speaker notes on every slide name the presenter, give the
 script, the numbers behind the slide and likely questions with answers. Open it in
 **Presenter View**.
@@ -37,7 +37,7 @@ on slide 37 in full: the template asks for it.
 2. **T−30 min and T−2 min:** wake the cloud backend — GitHub → Actions → *keep-backend-warm* →
    *Run workflow* (a cold start takes about 40 s).
 3. **On the presentation laptop:** open the deck in Slide Show and click each video once
-   (slides 17 and 37) to check picture and sound. Bring the deck on a USB stick: at 106 MB it
+   (slides 17 and 37) to check picture and sound. Bring the deck on a USB stick: at 76 MB it
    is too big to e-mail.
 4. **Fallback:** if the live demo fails, play the project video (slide 37); it shows the same
    loop, recorded on real phones.
