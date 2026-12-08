@@ -44,13 +44,14 @@ on slide 37 in full: the template asks for it.
 5. **Say up front:** the parent recording masks one offensive word in the chat analysis;
    the history on screen is seeded demo data; this is a screening aid, not a diagnosis.
 
-## Before printing the A3 poster
+## A3 poster
 
-The poster (slide 38) still needs fixing in its source file: the title must read
-**AI-Driven Gaming Addiction Screening System** (not "Prediction"); spell **Vidisha**
-correctly; "288 parallel requests" were 288 requests from 24 threads on a development laptop;
-the top-4 reasons are on the dashboard, not in every alert; parent ratings feed a threshold
-tuner that the team applies by hand; the 96.8% Hindi precision is for Devanagari.
+Corrected on 8 Dec 2026 and shown on slide 38 (`docs/esa/media/poster.pdf`; on the Desktop as
+`7_A3_Poster.pdf`). The title reads **AI-Driven Gaming Addiction Screening System**,
+Vidisha's name is spelt correctly, the load test reads 288 requests from 24 threads on a
+development machine, the top-4 reasons sit on the dashboard, parent ratings feed a threshold
+tuner the team applies by hand, and the 96.8% Hindi precision is for Devanagari. Every number
+on it matches the result files. **Print it on A3 and bring it.**
 
 ## Status to state honestly if asked
 
