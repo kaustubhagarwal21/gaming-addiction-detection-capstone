@@ -1,0 +1,80 @@
+[
+  {
+    "order": 700,
+    "use": "conclusion_future_work",
+    "heading": "Research Frontiers",
+    "cols": [
+      {
+        "title": "Conclusion: key points",
+        "bullets": [
+          "**Built:** child app, three-model server, parent app; {pilot_days}-day consented family pilot.",
+          "**Shown:** score tracks IGDS9-SF, a standard gaming-disorder questionnaire (rank correlation {rho}, {n_scored} adults).",
+          "**Not shown:** clinical cut-off accuracy, results on children; {beh_acc} accuracy is on simulated labels.",
+          "**Changed by evidence:** genre weight removed (score version {score_version})."
+        ]
+      },
+      {
+        "title": "Future work",
+        "bullets": [
+          "Guardian-answered IGDS9-SF linked to measured play, after ethics approval.",
+          "Fusion weights fitted from parents' verdicts.",
+          "Genre study big enough to decide: about 400 people.",
+          "Browser games: a disclosed blind spot today.",
+          "Voice: speech embeddings, {voice_emb} vs our 0.553 on the same speakers, made small enough for the server."
+        ]
+      }
+    ],
+    "notes": "To conclude. We built and deployed the whole screening system and ran a consented {pilot_days}-day family pilot. Against an outside standard, our score tracked the IGDS9-SF questionnaire in {n_scored} adult gamers, a moderate rank correlation of {rho}, and pattern features beat volume features. We do not claim clinical cut-off accuracy or results on children, and the {beh_acc} accuracy is on simulated labels. Evidence changed the product: the survey did not support the genre weight, so score version {score_version} dropped it. For future work: guardian-answered questionnaires linked to measured play once ethics approval exists, fusion weights fitted from parents' verdicts, a larger genre study, the browser-games boundary, and a lighter voice model. What remains is data, not architecture; the next slide lists the practical steps.\n\nNUMBERS BEHIND THIS SLIDE: Survey (anonymous adults, IGDS9-SF): {n_raw} raw, {n_usable} usable, {n_scored} scored; rank correlation {rho} {rho_ci}; with screen time partialled out {partial} {partial_ci}; pattern-minus-volume contrast {contrast} {contrast_ci}, which excludes zero; gain over screen-time hours {delta} {delta_ci}, which grazes zero, so suggestive; only {prevalence_k} respondent in the disordered range, so no sensitivity or specificity. Behaviour accuracy {beh_acc} (95% CI {beh_acc_ci}) on simulated labels grounded on two real surveys. Genre: p {genre_p} at {genre_power} power; removal changes the band of {genre_band_shift} of the {pilot_sessions} pilot sessions; removed {genre_removed_on} as score version {score_version}, with a one-time in-app note to each affected parent (backend/app.py: _maybe_insert_score_v2_notice()). Tests: {total_tests} automated tests ({backend_tests} backend, {android_tests} Android) plus {ml_guards} research-integrity guards. Voice, like for like on one unseen-speaker split without augmentation: frozen speech embeddings (wav2vec2) {voice_emb} against 0.553 for our 36 features (no key; docs/voice_headroom.json; PROJECT_PAPER.tex, Results, voice model, 'Representation headroom'); not served because of the 512 MB server budget. The deployed model's {voice_acc} comes from its own split with augmentation, so never set it beside {voice_emb}. Fusion sensitivity on the pilot: changing the weights flips a median {weight_flip_median} and at worst {weight_flip_max} of bands; thresholds flip up to {threshold_flip_max}, so the verdict-driven threshold tuner (ml/tune_from_feedback.py) comes before weight fitting. No key, from PROJECT_PAPER.tex: about 400 scoreable respondents give the genre test 90% power (Results, External construct validation, Result 5); about 157 usable responses are needed for caseness metrics at the 6.4% base rate (same section, 'What this study does not establish').\n\nLIKELY QUESTIONS:\nQ: Why remove the genre weight if the test was only underpowered? A: The validated computation never included it, so the burden of proof sits on keeping it; now a session scored on behaviour alone gets exactly the validated score, while chat and voice weights remain priors. It moved {genre_band_shift} of pilot session bands, so version {score_version} carries a one-time note to parents; Kaustubh has the statistics.\nQ: What is the single most important next step? A: The per-child cohort: guardians answer IGDS9-SF about their child, linked to the app's measured play. It is the only route to accuracy at the clinical cut-off and to children, and it needs ethics approval first.\nQ: Can a child dodge monitoring by playing in a browser? A: Yes, and we say so: detection works on installed apps, and closing the gap would need screen or URL surveillance, which we refuse. A future nudge when screen time is high but no game is detected could flag it; Khushee can show the capture side."
+  },
+  {
+    "order": 710,
+    "id": "esa_next_steps",
+    "heading": "Research Frontiers",
+    "subheading": "Next steps: approvals and a multi-family trial before scaling up",
+    "presenter": "Kanak",
+    "kind": "table",
+    "seconds": 45,
+    "skip_if_short": false,
+    "table": {
+      "header": [
+        "Next step",
+        "Why it matters",
+        "What it takes"
+      ],
+      "rows": [
+        [
+          "**Ethics and legal approval**",
+          "Our pilot was essentially one child: two consented families enrolled and one withdrew in the first week; India's DPDP Act 2023 sets rules for children's data, and we have had no legal review",
+          "Approval from a university ethics committee; a legal review of verifiable parental consent"
+        ],
+        [
+          "**A field trial with more families**",
+          "One family's alerts and verdicts cannot tune alert thresholds or fusion weights for others",
+          "Several families over several weeks; their verdicts tune the thresholds first, then the weights"
+        ],
+        [
+          "**Clinical review of crisis handling**",
+          "If a child tells Mira, the companion, about self-harm, the child sees helplines; the parent is not alerted",
+          "Clinicians decide whether and how a parent is told; our proposal is a wellbeing-check prompt that never quotes the child"
+        ],
+        [
+          "**Paid, load-tested hosting**",
+          "The free server sleeps, so a first request can take {live_cold_start}; its 512 MB rules out our stronger voice model",
+          "The same Docker image on a paid plan; our load test re-run against the cloud"
+        ],
+        [
+          "**Lighter bilingual speech**",
+          "Hindi + English speech-to-text costs {cpu_dual} of a core and {mem_dual}, so it ships switched off",
+          "A smaller recogniser within our phone limits: twice the default CPU, under 400 MB"
+        ]
+      ],
+      "col_widths_in": [
+        2.6,
+        4.75,
+        4.75
+      ]
+    },
+    "footer": "None of these needs a bigger model; they need approvals, more families, clinicians and a sturdier server.",
+    "notes": "Five steps would take the prototype to the next level, in this order. First, approvals: our pilot was essentially one child: two consented families enrolled and one withdrew in the first week, so before any other family we need a university ethics committee's approval and a legal review under India's data-protection act, which asks for verifiable parental consent. Second, a field trial with more families, whose verdicts would tune the alert thresholds and then the fusion weights. Third, clinicians should decide how a child's self-harm disclosure reaches a parent; today the child sees helplines and the parent is not told. Fourth, a paid server: the free one sleeps, and its 512 megabytes rule out our stronger voice model. Fifth, a lighter Hindi-plus-English speech recogniser, so that it can ship switched on.\n\nNUMBERS BEHIND THIS SLIDE: Pilot: {pilot_days} days (6–28 Jul 2026), consented, one child within the authors' own extended family (a second enrolled family withdrew in the first week; report Section 8.11), with no institutional review (docs/IEEE_PAPER.tex, Ethics and Limitations; PROJECT_PAPER.tex: 'the pilot is a single child'). DPDP Act 2023: its children's-data section requires verifiable parental consent and restricts behavioural monitoring of children, apart from exemptions the government can prescribe; we have had no legal review and claim no compliance. Fusion sensitivity on the pilot ({pilot_sessions} sessions): changing the weights flips a median {weight_flip_median} and at most {weight_flip_max} of bands, while threshold shifts flip up to {threshold_flip_max}, so the verdict-driven threshold tuner (ml/tune_from_feedback.py) comes before weight fitting. Crisis handling: messages to Mira are checked for self-harm language first and answered with fixed helpline guidance (report, requirement FR-25; Tele-MANAS 14416), and no parent alert is raised; the parent-facing 'wellbeing check-in suggested' prompt, which would never quote the child, is a documented proposal, not shipped, because it needs clinical review. Hosting: Render free plan, 512 MB; live, a warm request takes {live_warm} and the first request after the server sleeps {live_cold_start} (measured 23 Nov 2026 from Bengaluru); the load test, {load_requests} requests with 0 errors and a median of {load_p50}, ran on the development machine, not on the cloud. Voice: frozen speech embeddings (wav2vec2) reach {voice_emb} against 0.553 for our 36 features on the same unseen-speaker split, but do not fit in 512 MB. Bilingual speech-to-text on the phone: {cpu_dual} of a core and {mem_dual}, against our limits of twice the default ({cpu_default}) and 400 MB, so it is off by default.\n\nLIKELY QUESTIONS:\nQ: Why not publish the apps on the Play Store? A: The child app's capture relies on permissions that Google Play's policy treats as high-risk monitoring, so for now the honest route is a parent knowingly installing our signed APKs on a family device. A store listing would come only after the approvals on this slide.\nQ: Why not alert the parent when a child mentions self-harm? A: Passing on a child's confidence automatically can break the one channel the child chose to trust, and clinical guidance on telling guardians is divided. So the child gets helplines at once, and how a parent is told is left to clinical review; we did not want to hard-code that judgement.\nQ: Which step comes first? A: The approvals: every other step involves families or children, so none of them can start without ethics approval and a legal review."
+  }
+]

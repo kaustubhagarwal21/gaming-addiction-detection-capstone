@@ -1,0 +1,144 @@
+[
+  {
+    "order": 500,
+    "use": "results_ablation",
+    "heading": "Depth of Understanding"
+  },
+  {
+    "order": 510,
+    "use": "results_ablation_all",
+    "heading": "Depth of Understanding",
+    "seconds": 45,
+    "side_bullets": [
+      "**Behaviour:** screen time alone {beh_screen_only}, pattern features alone {beh_pattern_only}, the 10 deployed features {beh_acc}; 10 derived proxies on top: {beh_all20}.",
+      "**Voice:** 36 tone features beat the earlier 17 ({voice_acc_abl} vs {voice_17feat}); English-only data {voice_english_only}; noise augmentation: no measurable change.",
+      "**Chat** (previous slide): without real gaming chat, PR-AUC falls from {chat_prauc} to {no_conda}, the largest single effect we measured.",
+      "**Fused score:** behaviour alone matches the served band in only {beh_only_agree} of pilot sessions; behaviour plus voice matches all of them, so voice made the difference (the pilot game had no typed chat)."
+    ],
+    "notes": "Now every model, one part removed at a time. Behaviour: screen-time hours alone get {beh_screen_only}; the five pattern features alone get {beh_pattern_only}; the ten deployed features reach {beh_acc}. The ten derived proxy scores add almost nothing, because they are computed from the same ten features, so they are not model inputs. Voice: moving from 17 to 36 tone features is what lifted accuracy; English-only training is slightly worse, and noise augmentation neither helps nor hurts. Chat, from the previous slide: real gaming chat matters most. And on the pilot, behaviour alone matches the full decision in only {beh_only_agree} of sessions; adding voice back reproduces every band, so on the pilot it was voice, not chat, that changed what parents saw (the pilot game had no typed chat).\n\nNUMBERS BEHIND THIS SLIDE: Behaviour accuracy (held-out simulated labels): screen-time only {beh_screen_only}, volume features only {beh_volume_only}, pattern features only {beh_pattern_only}, deployed 10 features {beh_acc} {beh_acc_ci}, all 20 incl. proxies {beh_all20}. Voice accuracy, speaker-independent, 4 classes (chance 0.25): deployed recipe {voice_acc_abl} [0.540, 0.584], 17-feature prefix {voice_17feat}, English-only corpora {voice_english_only}, without augmentation 0.566 (inside the deployed interval). Chat PR-AUC: full {chat_prauc}, without CONDA {no_conda}. Pilot fusion: behaviour-only band agreement {beh_only_agree} (docs/fusion_sensitivity.json). Source: docs/ablation_results.json, ml/ablation_studies.py.\n\nLIKELY QUESTIONS: (1) Removing augmentation scores slightly higher, so why keep it? The difference is inside the 95% interval, so it is noise; augmentation is kept because the deployed model was validated with it, and it has no measurable cost. (2) Why do the proxies add nothing? They are deterministic functions of the ten features, so they carry no new information; feeding them in would make SHAP cite disguised copies of real reasons. (3) Behaviour labels are simulated, so what does this prove? It shows which inputs the model relies on; the real-people check is the survey slide, where pattern features beat volume features by {contrast} {contrast_ci}."
+  },
+  {
+    "order": 520,
+    "use": "results_hparam",
+    "heading": "Depth of Understanding",
+    "seconds": 45,
+    "skip_if_short": true,
+    "notes": "Were our hand-set hyperparameters any good? We searched a grid for every model on training data only, then scored each test set once, for the deployed setting and the search winner, with a paired bootstrap. Behaviour: unlimited-depth trees add {hp_beh_gain} accuracy on simulated labels, but on real people they are no better, a survey rank correlation of {hp_beh_survey_rho_best} against our {hp_beh_survey_rho_dep}, and the model is {hp_beh_size_x} times larger, so we did not adopt it. Chat: the search's pick, C = {hp_chat_best_c}, is worse on gaming chat; selected on gaming chat alone, it picks our C = {hp_chat_id_best_c}. Voice: no detectable gain. Data and features matter far more than tuning.\n\nIf time is short, skip this slide and say: a search over {hp_total_configs} settings found nothing worth adopting; the only real gain is on simulated labels, and it does not carry over to real people.\n\nNUMBERS BEHIND THIS SLIDE: {hp_total_configs} settings in all. Behaviour (docs/hparam_behaviour.json; simulated labels): replication gate passed (deployed setting retrained: test accuracy {hp_beh_deployed}; ablation table {beh_acc}). Five-fold stratified CV on the 80% training split: macro-F1 {hp_beh_cv_min}–{hp_beh_cv_max}; deployed ({hp_beh_dep_cfg}) {hp_beh_cv_deployed}, rank {hp_beh_rank} of {hp_beh_configs}; best ({hp_beh_best_cfg}) {hp_beh_cv_max}. Tree depth moves the CV mean by {hp_beh_depth_effect}, every other setting by at most {hp_beh_other_effect}. Test ({hp_beh_n_test} rows, scored once): {hp_beh_deployed} vs {hp_beh_best}, difference {hp_beh_gain} {hp_beh_gain_ci}, best ahead in {hp_beh_p_better} of 1,000 paired resamples. Pickled model {hp_beh_size_deployed} vs {hp_beh_size_best}. Survey check (real people; selects nothing): {hp_beh_survey_n} IGDS9-SF respondents scored exactly as the served model is scored; Spearman ρ deployed {hp_beh_survey_rho_dep} {hp_beh_survey_ci_dep} vs best {hp_beh_survey_rho_best} {hp_beh_survey_ci_best}; paired difference {hp_beh_survey_diff} {hp_beh_survey_diff_ci} over {hp_beh_survey_boot} paired resamples, best ahead in {hp_beh_survey_p_better}. Chat (docs/hparam_chat.json): replication {hp_chat_deployed} (ablation table {chat_prauc}). Seven values of C from 0.125 to 8, class weighting on or off. Validation slice of {hp_chat_n_val} de-duplicated training texts, of which {hp_chat_val_conda_n} ({hp_chat_val_conda_pct}) are gaming chat: PR-AUC {hp_chat_cv_min}–{hp_chat_cv_max}; deployed C = {hp_chat_deployed_c} {hp_chat_cv_deployed}, rank {hp_chat_rank} of {hp_chat_configs}; C moves it by {hp_chat_c_effect}, class weighting by at most {hp_chat_cw_gap}. CONDA validation split ({hp_chat_n_test} lines, scored once): {hp_chat_deployed} vs {hp_chat_best}, difference {hp_chat_gain} {hp_chat_gain_ci}. In-domain variant (selection on {hp_chat_id_n} CONDA_train texts only; CONDA validation untouched): PR-AUC {hp_chat_id_min}–{hp_chat_id_max}; deployed C = {hp_chat_deployed_c} {hp_chat_id_dep}, rank {hp_chat_id_rank} of {hp_chat_configs}; the pooled pick C = {hp_chat_best_c} ranks {hp_chat_id_pooled_rank} ({hp_chat_id_pooled_val}). At {alert_threshold}, ablation-protocol view only: precision {chat_p_alert_abl} to {hp_chat_best_p_alert}, recall {chat_r_alert_abl} to {hp_chat_best_r_alert}; the deployed view ({chat_p_deployed} / {chat_r_deployed}) is another protocol, never mix the two. Voice (docs/hparam_voice.json): replication {hp_voice_deployed} (ablation table {voice_acc_abl}). GroupKFold(5) over training speakers: macro-F1 {hp_voice_cv_min}–{hp_voice_cv_max}; deployed {hp_voice_cv_deployed}, rank {hp_voice_rank} of {hp_voice_configs}; no setting moves the mean by more than {hp_voice_lever}, under the deployed fold SD of {hp_voice_cv_std}; early stopping uses {hp_voice_iters_deployed} of {hp_voice_iter_cap} iterations. Test ({hp_voice_test_clips} clips from {hp_voice_test_speakers} unseen speakers; the ablation protocol's split, not the deployed {voice_acc}): {hp_voice_deployed} vs {hp_voice_best}, difference {hp_voice_gain} {hp_voice_gain_ci} ({hp_voice_net_clips} more clips right), best ahead in {hp_voice_p_better} of resamples.\n\nLIKELY QUESTIONS:\nQ: Why not deploy the tuned model? A: For chat and voice there is nothing better to deploy: the chat pick is worse on gaming chat and the voice gain is not detectable. For behaviour the gain is real but small, {hp_beh_gain} accuracy against simulated labels. Taking it means unlimited-depth trees that fit the training rows perfectly, a model {hp_beh_size_x} times larger ({hp_beh_size_best}) and a fairness re-audit, and on the real survey it is no better: ρ {hp_beh_survey_rho_best} against {hp_beh_survey_rho_dep} for ours. Reported as an option, not adopted.\nQ: Does the tuned behaviour model work better on real people? A: No. We scored both forests on the {hp_beh_survey_n} IGDS9-SF respondents exactly as the served model is scored. The tuned one correlates {hp_beh_survey_rho_best} with the survey score, ours {hp_beh_survey_rho_dep}; the paired difference is {hp_beh_survey_diff} {hp_beh_survey_diff_ci}. The interval includes zero, so the survey cannot separate them, and the point estimate favours ours.\nQ: Why did the chat search pick C = {hp_chat_best_c}? A: Its validation slice pooled every training corpus, and only {hp_chat_val_conda_pct} of it was gaming chat. When we select on gaming chat alone, our C = {hp_chat_id_best_c} ranks {hp_chat_id_rank} of {hp_chat_configs} and C = {hp_chat_best_c} ranks {hp_chat_id_pooled_rank}. So the hand-set value is the tuned value for gaming chat.\nQ: Why so few hyperparameters for chat? A: In a linear model on TF-IDF features the regularisation strength C is the setting that matters; we searched seven values over a 64-fold range, with and without class weighting. C moves validation PR-AUC by {hp_chat_c_effect}, class weighting by at most {hp_chat_cw_gap}. Data matters more: without the gaming-chat corpus PR-AUC falls from {chat_prauc} to {no_conda}.\nQ: Isn't tuning on simulated labels meaningless? A: For choosing a model, largely yes, which is why the behaviour gain is not adopted: it measures fit to our simulator, not to children. What it does show is robustness: across {hp_beh_configs} settings CV macro-F1 stays within {hp_beh_cv_min}–{hp_beh_cv_max}, so no conclusion rests on one lucky setting. The real-data check for behaviour is the IGDS9-SF survey, and on it the tuned forest is no better ({hp_beh_survey_rho_best} against {hp_beh_survey_rho_dep}); the chat and voice studies used real recordings and real chat throughout."
+  },
+  {
+    "order": 530,
+    "id": "esa_depth_justification",
+    "heading": "Depth of Understanding",
+    "subheading": "Interpretation and justification: each design choice measured against the alternative",
+    "presenter": "Kanak",
+    "kind": "table",
+    "seconds": 50,
+    "skip_if_short": false,
+    "table": {
+      "header": [
+        "Our choice",
+        "Instead of",
+        "What we measured",
+        "Why ours"
+      ],
+      "rows": [
+        [
+          "Isotonic calibration (behaviour, chat)",
+          "Raw model scores",
+          "Behaviour calibration error {beh_ece_before} → {beh_ece_after}; costs chat ranking 0.012 PR-AUC",
+          "A fixed alert bar must mean what it says: at {alert_threshold}, alerts right {chat_p_deployed} of the time"
+        ],
+        [
+          "Noisy-OR of word list and model (chat)",
+          "Model alone",
+          "Without the word list: PR-AUC {no_keyword} vs {chat_prauc}; recall at the bar 0.278 vs {chat_r_alert_abl}",
+          "More abuse clears the bar; a matched word is easy to explain"
+        ],
+        [
+          "Weighted mean of the channels captured",
+          "Maximum or noisy-OR across channels",
+          "On the pilot: a maximum moves 32.1% of bands, noisy-OR 45.0%, all upward",
+          "No noisy channel dominates; a missing channel is left out, not made up"
+        ],
+        [
+          "Random forest (behaviour)",
+          "Four other model families",
+          "All five within 0.6 points on cross-validation",
+          "Exact SHAP reasons for parents"
+        ],
+        [
+          "Small classical models",
+          "toxic-BERT; wav2vec2 embeddings",
+          "Chat PR-AUC {chat_prauc} vs {toxic_bert}; voice 0.553 vs {voice_emb}",
+          "Fit one 512 MB server; chat: data beat size; voice: our named gap"
+        ],
+        [
+          "Server-side models",
+          "On-device Gemini Nano",
+          "Terms exclude apps likely used by anyone under 18; blocked while a game is in front; no tone, no probabilities",
+          "Not usable on a child's phone today"
+        ]
+      ],
+      "col_widths_in": [
+        2.6,
+        2.3,
+        4.0,
+        3.2
+      ]
+    },
+    "notes": "This is how we interpret our code, architecture and results. Why is each part built this way? We measured the alternatives. Calibration: our alert bar is a fixed number, so a stated 95 percent must come true about 95 percent of the time; it cut the behaviour model's calibration error from {beh_ece_before} to {beh_ece_after}. Noisy-OR in chat: without the word list, fewer toxic lines clear the bar. Fusion: on the pilot, a maximum or a noisy-OR across channels would have pushed a third to nearly half of all bands upward, so we average only what was captured. All five model families tied, so the forest won on its exact explanations. Small models fit our 512 MB server, and for chat, gaming data beat a far bigger model. And Gemini Nano is ruled out on a child's phone during play.\n\nNUMBERS BEHIND THIS SLIDE: Calibration: behaviour top-label ECE, the average gap between stated confidence and observed accuracy, {beh_ece_before} → {beh_ece_after}, the isotonic layer fitted on one half of the held-out split and scored on the other (ml/calibrate_behavior.py). Chat without calibration: PR-AUC 0.837 against {chat_prauc} (+0.012), because isotonic steps coarsen the ranking; deployed alerts at {alert_threshold} on held-out gaming chat: precision {chat_p_deployed}, recall {chat_r_deployed}. Noisy-OR: t = 1 − (1 − k)(1 − m), never below the stronger input; without keyword fusion PR-AUC {no_keyword}, and recall at the alert bar 0.278 instead of {chat_r_alert_abl} (ablation protocol, docs/ablation_results.json; never mix it with the deployed view). Fusion: weights 0.40 / 0.30 / 0.30, renormalised over the channels present; on the {pilot_sessions} pilot sessions, taking the maximum would move 32.1% of bands and noisy-OR 45.0%, all upward; weights within ±0.15 move a median {weight_flip_median}, at worst {weight_flip_max} (docs/fusion_sensitivity.json). Model choice: five model families landed within 0.6 percentage points on cross-validation, because the simulation caps accuracy; the forest keeps exact SHAP and our calibration layer (report Chapter 6, Behaviour Model). Size: toxic-BERT, about 110M parameters, PR-AUC {toxic_bert} on the same held-out gaming chat, and at a precision of at least 0.95 its recall is only 0.12; frozen wav2vec2 embeddings {voice_emb} against 0.553 for our 36 features on one unseen-speaker split without augmentation (docs/voice_headroom.json); the free server has 512 MB. Gemini Nano: docs/GEMINI_NANO_FEASIBILITY.md, Google's documentation checked on 23 Nov 2026; nothing was measured on Nano, because no team phone is supported.\n\nLIKELY QUESTIONS:\nQ: Calibration lowers chat PR-AUC. Why keep it? A: It costs 0.012 of ranking but makes the alert bar mean what it says: deployed alerts at {alert_threshold} were right {chat_p_deployed} of the time on held-out gaming chat. Parents see alerts, not rankings.\nQ: Why not learn the fusion weights? A: Behaviour labels are simulated and the survey validated only behaviour, so fitting weights now would be circular. Parents' Accurate and False-alarm verdicts are real labels; they will tune cut-offs first, then weights.\nQ: Why not use Gemini Nano where it is available? A: The terms and the background rule apply on every phone, and a second scoring path would give a different score for the same line, so one alert bar would no longer mean the same thing for every family. Where Nano fits is a foreground feature on the parent's phone; Khushee has the device side.",
+    "footer": "Where in the code: ml/calibrate_behavior.py · backend/app.py fuse_toxicity(), run_prediction(), _shap_explain_impl() · ml/retrain_models.py"
+  },
+  {
+    "order": 540,
+    "id": "esa_depth_critical",
+    "heading": "Depth of Understanding",
+    "subheading": "Critical analysis: four measured weaknesses, and what would fix each",
+    "presenter": "Vidisha",
+    "kind": "table",
+    "seconds": 45,
+    "skip_if_short": false,
+    "table": {
+      "header": [
+        "Weakness",
+        "What we measured",
+        "What it means",
+        "What would fix it"
+      ],
+      "rows": [
+        [
+          "Behaviour labels are simulated",
+          "{beh_acc} on simulated labels; a tuning gain there did not carry to real people (survey ρ {hp_beh_survey_rho_best} vs {hp_beh_survey_rho_dep})",
+          "Accuracy on children unknown; {prevalence_k} disordered-range adult, so no cut-off accuracy",
+          "Guardians answer IGDS9-SF about their child, linked to measured play, after ethics approval"
+        ],
+        [
+          "Voice learned from mostly acted adult speech",
+          "{voice_acc} on unseen speakers (chance 0.25); a random split would claim {voice_random_split}",
+          "Lowest prior weight (0.30), but 0.43 when no chat is captured; on the pilot it moved about a third of bands",
+          "A small speech-embedding model ({voice_emb} vs our 0.553) that fits the server"
+        ],
+        [
+          "Chat misses most toxic lines",
+          "Precision {chat_p_deployed}, recall {chat_r_deployed} at the {alert_threshold} bar",
+          "No alert does not mean no abuse",
+          "Streak rule (3 lines ≥ 0.6) wins some back; tune the bar from parents' verdicts"
+        ],
+        [
+          "Fusion weights and cut-offs are priors",
+          "A 0.05 cut-off shift moves up to {threshold_flip_max} of pilot bands; ±0.15 weight shifts a median {weight_flip_median}",
+          "Cut-offs matter more than weights",
+          "Fit cut-offs first, then weights, from parents' verdicts"
+        ]
+      ],
+      "col_widths_in": [
+        2.6,
+        3.9,
+        2.8,
+        2.8
+      ]
+    },
+    "footer": "The parent app shows these accuracy figures and says the behaviour figure comes from synthetic data.",
+    "notes": "Our own critical analysis: four weaknesses, each with a number. One: behaviour labels are simulated, so {beh_acc} measures our simulator; a tuning gain there did not carry over to real people, and with one adult in the disordered range we cannot measure cut-off accuracy. The fix is a child study with guardians, after ethics approval. Two: voice learned from mostly acted adult speech and reaches {voice_acc} on new speakers, so its prior weight is low, yet on the pilot it moved about a third of bands. Three: chat alerts are nearly always right but catch fewer than half of toxic lines. Four: our fusion weights and cut-offs are priors, and cut-offs matter more, so parents' verdicts will tune them first.\n\nNUMBERS BEHIND THIS SLIDE: Behaviour: {beh_acc} {beh_acc_ci} on 5,750 simulated test rows; the tuned forest adds {hp_beh_gain} {hp_beh_gain_ci} accuracy there but correlates {hp_beh_survey_rho_best} with IGDS9-SF against {hp_beh_survey_rho_dep} for ours (paired difference {hp_beh_survey_diff} {hp_beh_survey_diff_ci}; docs/hparam_behaviour.json). Survey: {n_scored} adults, rank correlation {rho} {rho_ci}; {prevalence_k} respondent at 36 or more, so no sensitivity or specificity; about 157 usable responses would give the 10 cases needed at the 6.4% base rate. Voice: {voice_acc} speaker-independent ({voice_corpora} corpora, {voice_speakers} speakers); a random split gives {voice_random_split}, a {voice_leak_gap}-point leak; 9,817 clips, of which RAVDESS (1,440), CREMA-D (7,442) and EMO-DB (535) are acted, plus URDU (400) (PROJECT_PAPER, Voice emotion model); frozen wav2vec2 embeddings {voice_emb} against 0.553 for our 36 features on one unseen-speaker split (docs/voice_headroom.json); voice weight 0.30, and the parent app calls emotions rough estimates. Chat, deployed view on held-out gaming chat: precision {chat_p_deployed}, recall {chat_r_deployed} at {alert_threshold}; streak rule: 3 lines at 0.6 or more in one session raise one high alert, and at 0.6 a single line has precision 0.63, recall 0.82. Fusion priors: weights 0.40 / 0.30 / 0.30, cut-offs 0.33 / 0.67; on the {pilot_sessions} pilot sessions a 0.05 cut-off shift moves up to {threshold_flip_max} of bands, weight shifts within ±0.15 a median {weight_flip_median} and at worst {weight_flip_max} (docs/fusion_sensitivity.json). The 'How the risk score works' screen shows chat precision and recall, Hindi precision, voice accuracy and behaviour accuracy, and says the last comes from synthetic data. The fixes are the report's future work (Chapter 9).\n\nLIKELY QUESTIONS:\nQ: If the labels are simulated, why trust the behaviour model at all? A: Only as far as the survey shows: in {n_scored} adults the served score tracks IGDS9-SF at rank correlation {rho}, and pattern features beat volume features by {contrast} {contrast_ci}. That is evidence the score carries meaning, not clinical accuracy.\nQ: Why ship a voice model at {voice_acc}? A: Chance is 0.25 for four emotions; voice carries weight 0.30, a clip without speech counts as missing, and the parent app calls emotions rough estimates.\nQ: Why accept recall {chat_r_deployed}? A: At the best-F1 point precision is 0.800, so one alert in five would be wrong, and parents stop reading alerts that cry wolf. The streak rule wins back some recall, and the bar is an environment setting a person can move once parents' verdicts justify it.\nQ: What is the single most important next step? A: The child cohort: guardians answer IGDS9-SF about their child, linked to the app's measured play. It needs ethics approval first."
+  }
+]

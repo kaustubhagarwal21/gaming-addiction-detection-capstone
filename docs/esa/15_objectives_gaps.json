@@ -1,0 +1,34 @@
+[
+  {
+    "order": 110,
+    "id": "esa_objectives_gaps",
+    "heading": "Abstract",
+    "subheading": "Objectives, and the research gap they close",
+    "presenter": "Vidisha",
+    "kind": "twocol",
+    "seconds": 50,
+    "skip_if_short": false,
+    "cols": [
+      {
+        "title": "Objectives",
+        "bullets": [
+          "**Capture with the least data:** detect game sessions on the child's phone; capture typed chat and speech; keep no raw audio; never record the screen.",
+          "**How, not only how long:** pattern features (late nights, long sessions, short breaks, rapid restarts) beside volume, scored by a calibrated model.",
+          "**Words and tone:** detect abuse in English, romanised Hindi and Devanagari, and the emotional tone of speech.",
+          "**Explain and deliver:** fuse the channels present into Low, Some or High concern with plain-language reasons, for every guardian.",
+          "**Prove it:** test every model on unseen data, audit accents, and check the score against the IGDS9-SF in real people."
+        ]
+      },
+      {
+        "title": "Research gap",
+        "bullets": [
+          "**Studies stay offline:** gaming-disorder work uses surveys between waves or text written once on request.",
+          "**Tools count minutes:** commercial apps count time or scan messages and publish no error rates.",
+          "**The gap:** no surveyed work combines passive multi-signal capture on the child's own phone, a calibrated and explained signal for guardians, and a check of the deployed score against a clinical questionnaire.",
+          "**Still open:** validation in children (needs ethics review), accuracy at a clinical cut-off, real labels for the behaviour model."
+        ]
+      }
+    ],
+    "notes": "Our objectives, in one line each. First, capture with the least data: the phone notices a game by itself and records only the child's own typing and speech, with no raw audio kept and no screen recording. Second, measure how a child plays and not only how long. Third, read the words and the tone, in English and in Hindi in both scripts. Fourth, turn whatever was captured into one concern level with reasons the parent can read. Fifth, prove it: unseen test data for every model, an accent audit, and a check against the IGDS9-SF questionnaire in real people. The research gap: the gaming-disorder studies we reviewed stay offline, with surveys or one-off writing tasks, and commercial tools count minutes and publish no error rates. None of them combines passive capture of several signals on the child's own phone, a calibrated and explained signal for parents, and a check of the deployed score against a clinical questionnaire. That combination is our contribution. What is still open, and we say so: children, clinical cut-off accuracy and real labels."
+  }
+]

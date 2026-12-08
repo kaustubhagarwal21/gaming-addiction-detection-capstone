@@ -1,0 +1,152 @@
+[
+  {
+    "order": 800,
+    "id": "esa_report_status",
+    "heading": "Documentation",
+    "subheading": "Report: {report_pp} pages in department format; guide's final sign-off pending",
+    "presenter": "Kanak",
+    "kind": "table",
+    "seconds": 30,
+    "skip_if_short": false,
+    "table": {
+      "header": [
+        "Item",
+        "Project report (docs/CAPSTONE_REPORT.pdf)"
+      ],
+      "rows": [
+        [
+          "Format",
+          "Department format: A4, Times New Roman 12 pt, 1.5 line spacing, IEEE-style references; {report_pp} pages"
+        ],
+        [
+          "Contents",
+          "Nine chapters, from Introduction to Conclusion and Future Work · Appendix A abbreviations · Appendix B user manual · Appendix C survey questionnaire"
+        ],
+        [
+          "Guide's corrections",
+          "Incorporated on 8 Dec 2026: her designation, contents lists as tables, code listings replaced by pseudocode and four flowcharts, screens of both apps, child-app front-end testing, a battery reading, the survey questionnaire"
+        ],
+        [
+          "Status",
+          "**Corrections incorporated; Prof. Sawant's final sign-off pending**"
+        ],
+        [
+          "Then",
+          "PESU library plagiarism check (limit 15%) → hard-bound copy with the plagiarism report → upload to the project repository server"
+        ]
+      ],
+      "col_widths_in": [
+        1.9,
+        7.0
+      ]
+    },
+    "side_page": {
+      "pdf": "docs/CAPSTONE_REPORT.pdf",
+      "page": 1,
+      "caption": "Title page; {report_pp} pages in the department's format (docs/CAPSTONE_REPORT.pdf)."
+    },
+    "footer": "The report and these slides fill their numbers from one source file.",
+    "notes": "Now the documents the template asks for. First, the project report, in the department's format; a printed copy is here. It runs to {report_pp} pages: nine chapters from introduction to conclusion and future work, then abbreviations, a user manual and the survey questionnaire. Prof. Sawant gave us corrections, and they were incorporated on 8 December. Her final sign-off is still pending; after it come the PESU library plagiarism check, binding and upload.\n\nNUMBERS BEHIND THIS SLIDE: Format (docs/templates/REVIEW3_REQUIREMENTS.md, from the department's report guidelines): A4, one side, 1.5 line spacing, 2 cm margins; body 12 pt Times New Roman, justified; chapter titles 18 pt bold, centred; figures and tables numbered by chapter; abstract at most 150 words; front matter of title page, certificate, declaration, acknowledgement, abstract, contents and lists of figures and tables; IEEE references numbered in order of first citation; plagiarism at most 15%, checked only at the PESU library; the final copy hard-bound with a cream outer cover and a plastic cover, plus the plagiarism report; documentation, final presentation and user manual uploaded to the project repository server. Length: {report_pp} pages (docs/CAPSTONE_REPORT.pdf), condensed from 157 on 8 Dec 2026 without dropping any result (docs/DEFENSE_NOTES.md). The guide's corrections, incorporated on 8 Dec 2026: her designation printed as Associate Professor of Practice; contents, figure and table lists laid out as tables; Chapter 7's code listings removed, leaving three short pseudocode blocks and four flowcharts (Section 7.6); the CI table marks front-end and back-end jobs; screens of both deployed apps; a new Section 8.1.2, Child App Front-End Testing; a direct battery reading (Section 8.8); Appendix B's two permission tables merged; a new Appendix C, the survey questionnaire. The report and the deck fill every number from tools/project_numbers.py, which reads the committed result files and stops the build on an unknown placeholder; the audited long-form technical report, docs/PROJECT_PAPER.tex, is the source the chapters draw on.\n\nLIKELY QUESTIONS:\nQ: Has the guide finalised the report? A: Not yet. Her corrections were incorporated on 8 Dec 2026, and the corrected report goes back to her for her sign-off. Say exactly where it stands on the day, and never claim an approval she has not given.\nQ: The report had 157 pages before; why is it shorter now? A: We condensed it on 8 Dec 2026, while making the guide's corrections, without dropping any result.\nQ: Has the plagiarism check been done? A: Not yet. The department checks only at the PESU library, with a 15% limit, and we go after her sign-off.\nQ: Why is the report not in your public GitHub repository? A: It stays out until the PESU plagiarism check, so that the checker cannot match it against a public copy of our own report.\nQ: How do you keep the report, the papers and the slides consistent? A: Every number is filled in at build time from tools/project_numbers.py; an unknown number stops the build, and {ml_guards} guards in CI check the papers' headline numbers against the data on every push.\n\nBEFORE PRESENTING: bring a printed copy of the corrected report. If Prof. Sawant has signed it off by the day, change the Status row and the takeaway to say so, with the date; until then, never call the report finalised or approved."
+  },
+  {
+    "order": 810,
+    "use": "ieee_draft",
+    "heading": "Documentation",
+    "subheading": "IEEE paper: ready in conference format; not yet submitted",
+    "seconds": 40,
+    "table": {
+      "header": [
+        "Item",
+        "IEEE paper (docs/IEEE_PAPER.tex)"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Measuring How People Play, Not Just How Long: A Multimodal, Privacy-Conscious Gaming-Risk Monitor for Guardians, with Construct-Validity Evidence"
+        ],
+        [
+          "Authors",
+          "Kaustubh Agarwal, Khushee P Kiran, Kanak Goyal, Vidisha Murali; our guide, Prof. Shridevi Sawant, is the fifth author"
+        ],
+        [
+          "Format",
+          "IEEEtran two-column conference paper, {ieee_pp} pages, 33 references, seven sections; anonymous build for double-blind review"
+        ],
+        [
+          "Claims",
+          "A deployed three-channel monitor, raw audio never kept · each channel tested on held-out data with ablations (behaviour labels simulated) · the score tracks IGDS9-SF, rank correlation {rho} in {n_scored} adults · pattern beats volume by {contrast}, 95% CI {contrast_ci} · two results against us reported"
+        ],
+        [
+          "Status",
+          "**Ready in IEEE conference format; not yet submitted**"
+        ],
+        [
+          "Before submission",
+          "Final proofread · one ethics sentence: why no ethics-committee review was sought · submit to COMPSAC 2027 Digital Health by 31 Jan 2027"
+        ]
+      ],
+      "col_widths_in": [
+        1.4,
+        6.9
+      ]
+    },
+    "side_page": {
+      "pdf": "docs/IEEE_PAPER.pdf",
+      "page": 1,
+      "caption": "Page 1 of {ieee_pp}, IEEEtran conference template, all five authors (docs/IEEE_PAPER.pdf)."
+    },
+    "notes": "Second, our paper, in the IEEEtran conference template; its first page is on the left. It is {ieee_pp} pages with 33 references, and our guide, Prof. Sawant, is its fifth author. It describes the deployed system, tests each channel on held-out data with ablations, and checks the behaviour score from outside: in {n_scored} adults it tracks the IGDS9-SF questionnaire at a rank correlation of {rho}, and pattern features beat volume features by {contrast}. It also reports two results against us. It is ready in conference format but not yet submitted; a final proofread and one ethics sentence remain.\n\nNUMBERS BEHIND THIS SLIDE: docs/IEEE_PAPER.tex, {ieee_pp} pages (IEEE_PAPER.log), 33 references (docs/ieee_refs.tex); the anonymous-build switch removes names and affiliation. Survey: {n_raw} raw, {n_usable} usable, {n_scored} scored. Primary endpoint, fixed in advance: rank correlation {rho} {rho_ci}. With screen time partialled out: {partial} {partial_ci}. Gain over self-reported hours: {delta} {delta_ci}, ahead in {p_model_better} of resamples, so only suggestive. Pattern {pattern} vs volume {volume}: contrast {contrast} {contrast_ci}, the strong claim. If asked why 0.330 − 0.128 is not 0.199: +0.199 and +0.167 are the means of the paired bootstrap differences; subtracting the printed point estimates gives 0.202 and 0.170, inside the same intervals. Only {prevalence_k} respondent was in the disordered range, so no sensitivity or specificity. Chat, ablation protocol: PR-AUC {chat_prauc}. Chat, deployed operating point at {alert_threshold}: precision {chat_p_deployed}, recall {chat_r_deployed}. Voice, deployed, unseen speakers: {voice_acc}; a random split shows {voice_random_split}, a {voice_leak_gap}-point leakage gap. Behaviour {beh_acc} is on simulated labels. Accent audit: {clips} clips, {false_alerts} false alerts, word error rate {wer_drav} Dravidian to {wer_tb} Tibeto-Burman. The two results against us: genre p {genre_p} at {genre_power} power; four of five parent-facing reason names did not track their IGDS item (only craving held, {craving}). Updated 23 Nov 2026: the genre text reports score version {score_version} (removed, disclosed to parents); test counts are {total_tests} ({backend_tests} backend, {android_tests} Android) plus {ml_guards} guards; secondary analyses are marked exploratory. Since Review 3: a plain-language edit with accuracy fixes on 25 Nov 2026 (commit 00fa51d); on 8 Dec 2026 the guide was added as the fifth author and the repository link removed from the author block (commit fe728f8). Still pending: the Ethics section says there was no ethics-committee review and how consent was shown, but not yet why none was sought; and the team has yet to decide on an AI-use disclosure in the Acknowledgment (IEEE policy), which the paper does not have yet.\n\nLIKELY QUESTIONS:\nQ: Did you correct for multiple comparisons? A: No formal correction. The rank correlation {rho} was the one primary endpoint, fixed before data collection; everything else is secondary, and the new sentence labels it exploratory. Among those, the pattern-minus-volume contrast {contrast} {contrast_ci} excludes zero, while the gain over hours {delta} {delta_ci} is only suggestive.\nQ: Doesn't 'construct-validity evidence' overclaim without clinical accuracy? A: The paper claims only that the score moves with an established questionnaire, not diagnostic accuracy. With {prevalence_k} respondent in the disordered range, sensitivity and specificity cannot be computed, and the paper says so.\nQ: Was the survey ethics-approved? A: No. It was anonymous, adults-only and consent-gated, and our guide was notified in writing on 14 Aug 2026 while the form was still open. The paper states that there was no ethics-committee review and never calls that notification an approval.\nQ: Has the paper been submitted or accepted anywhere? A: No. It is ready in the IEEE conference format and not yet submitted; COMPSAC's deadline is 31 Jan 2027, and the next slide shows the plan.\n\nBEFORE PRESENTING: page 1 of the paper is on this slide; keep docs/IEEE_PAPER.pdf open on the laptop in case the panel wants to scroll through it. If the paper has been submitted by the day, change the Status row to name the venue and the date."
+  },
+  {
+    "order": 820,
+    "use": "target_venues",
+    "heading": "Documentation",
+    "intro": "**Submitted to any conference or journal so far: none.**",
+    "seconds": 30,
+    "notes": "Third, where the paper goes. We have not submitted it anywhere yet. Our first target is IEEE COMPSAC 2027, its Digital Health symposium: it asks for mobile health, health analytics and privacy, closes on 31 January and decides on 7 April. If it is rejected, we revise and send it to IEEE HealthCom, which closes on 8 June, so it is never under review twice. We avoid EMBC, BHI and ICHI for now: they expect an ethics approval our survey lacks.\n\nNUMBERS BEHIND THIS SLIDE: All from docs/review3_venues.json, checked 23 Nov 2026; a deadline is quoted only where it was read on an official page. COMPSAC 2027: Tokyo, 13–16 Jul 2027; submission 31 Jan 2027, notification 7 Apr, camera-ready 1 Jun (ieeecompsac.computer.org/2027/call-for-papers/); double-blind; full papers up to 10 pages and short papers 6, references included; about a quarter accepted as full papers; 2026 was in person only and the 2027 rule is not yet posted; 2027 fees not yet published. HealthCom 2027: London, 1–3 Nov 2027; submission 8 Jun 2027 on ComSoc's official listing (re-check on the conference site, which blocks automated reading); likely to ask more about the missing ethics review than COMPSAC. INDICON 2027: not yet announced (last year's 31 Aug is a planning hint only); 2025 fee INR 12,000 + 18% GST for an IEEE student member; 4–6 pages, so our draft is at the limit. IEEE Access: rolling; fee USD 2,160, or USD 1,620 with India's 25% discount when every author is at an Indian institution. EMBC 2027: 24 Jan 2027, official and final; 4 + 1 pages, at most 20 references. ICHI 2027: abstract 25 Jan, paper 1 Feb 2027, official. BHI 2027: not yet announced. Also watched, all not yet announced: ICDH, CONECCT, TENCON and CoG 2027.\n\nLIKELY QUESTIONS:\nQ: Why not a clinical venue such as EMBC? A: EMBS conferences require formal ethics-committee approval or a waiver for human-subject data, which our survey does not have, and EMBC's 4-page, 20-reference limit would cut most of the evaluation.\nQ: Why not submit to two venues at once? A: IEEE forbids one paper being under review at two venues. That is why HealthCom is the backup: it closes on 8 June, after COMPSAC's 7 April decision.\nQ: Is COMPSAC realistic for a student paper? A: It is competitive, with about one in four accepted as full papers, and borderline papers may be offered a 6-page short slot, which our {ieee_pp}-page draft already fits. It was in person only in 2026, so we plan for travel to Tokyo and a visa.\nQ: Have you submitted to any conference or journal? A: Not yet. One venue at a time: COMPSAC by 31 Jan 2027, and HealthCom by 8 Jun 2027 only if COMPSAC rejects it.\n\nBEFORE PRESENTING: these deadlines were read on 23 Nov 2026; re-check COMPSAC's on its official call-for-papers page. If the paper has been submitted by the day, say where and when, and change the line above the table."
+  },
+  {
+    "order": 830,
+    "id": "esa_project_video",
+    "heading": "Documentation",
+    "subheading": "Project video: the child's phone and the parent's phone at work",
+    "presenter": "Khushee",
+    "kind": "video",
+    "seconds": 10,
+    "skip_if_short": false,
+    "videos": [
+      {
+        "path": "docs/esa/media/project_video.mp4",
+        "label": "Project video",
+        "poster_at": 2.0,
+        "badge_y": 0.79
+      }
+    ],
+    "side_bullets": [
+      "**Child app:** monitoring starts by itself when a game opens; chat typed on our keyboard is captured, even in Roblox.",
+      "**Also on the child's phone:** a breathing break, Mira the wellbeing companion, the parent's PIN on settings and logout; uninstalling is blocked.",
+      "**Parent app:** the concern level and its trend, alerts rated Accurate or False alarm, and an alert when the child logs out.",
+      "**Recorded** 30 Aug and 1 Sep 2026, before score version {score_version}."
+    ],
+    "notes": "Fourth, our project video: two and a half minutes, cut from screen recordings of the child's phone and the parent's phone. The captions say what each clip shows.\n\nON THE SLIDE: click the video to play it inside PowerPoint and let it run; it needs no narration.\n\nVIDEO FACTS: docs/esa/media/project_video.mp4, 1920 x 1080, 2 min 30 s, cut by docs/esa/media/make_project_video.py from two screen recordings: the child app on 1 Sep 2026 and the parent app on 30 Aug 2026 (the dates show in the phones' notification shades). A title card, ten child-app clips, seven parent-app clips and a closing card ('A screening aid for families, not a diagnosis'). The child-app clips keep their sound; the parent-app recording has none. One flagged chat sample in the parent app's chat analysis, listed twice, contains an English swear word; it is masked in every frame of that clip (fixed and checked frame by frame on 8 Dec 2026). The child-app clips show Arjun, our seeded demo profile (backend/seed_demo.py); his earlier history there is demo data. The parent-app clips show a different child profile, 'Dev', a test profile. The scores on screen (Some concern at 40%, later 39%, in the parent app) came from score version 1, before score version {score_version} removed the genre weight on {genre_removed_on}.\n\nLIKELY QUESTIONS:\nQ: Is the child in the video a real child? A: The child-app clips use Arjun, our seeded demo profile; the apps and phones are real, and his earlier history was written by the demo seed script. The parent-app clips show a profile called 'Dev', a test profile.\nQ: Why do the percentages differ from today's scores? A: The clips were recorded on 30 Aug and 1 Sep 2026, before score version {score_version} removed the genre weight on {genre_removed_on}, so the screens show score version 1.\n\nBEFORE PRESENTING: play the video once on the presentation laptop and check the sound: the child-app clips have sound, the parent-app clips are silent. Keep docs/esa/media/project_video.mp4 at hand in case the embedded copy does not play."
+  },
+  {
+    "order": 840,
+    "id": "esa_a3_poster",
+    "heading": "Documentation",
+    "subheading": "A3 poster: problem, method, architecture and results on one page",
+    "presenter": "Khushee",
+    "kind": "image",
+    "seconds": 15,
+    "skip_if_short": false,
+    "image": "docs/esa/media/poster.png",
+    "image_side": "left",
+    "side_bullets": [
+      "**One A3 page, landscape:** problem, features, objectives, method, architecture, results, future work.",
+      "**Results it quotes:** {voice_acc} voice accuracy on unseen speakers; {hindi_p_deva} alert precision on Hindi chat in Devanagari; {false_alerts} false alerts in {clips} accented clips.",
+      "**Phone cost it quotes:** {cpu_default} of a core and {mem_default} with English speech.",
+      "**Authors:** the four of us and our guide, Prof. Shridevi Sawant."
+    ],
+    "notes": "Last, our A3 poster; the printed copy is here. It puts the whole project on one page: the problem and objectives, the method and the three-tier architecture, the results with the phone's measured cost, and future work.\n\nPOSTER FACTS: docs/esa/media/poster.pdf, one A3 landscape page; this slide shows it rendered at 150 dpi (docs/esa/media/poster.png). Numbers on the poster, checked on 8 Dec 2026 against the values this deck uses: voice accuracy on unseen speakers {voice_acc} (printed as 57.4%); alert precision on Hindi chat in Devanagari {hindi_p_deva} (96.8%; romanised Hindi {hindi_p_roman}); {false_alerts} false alerts in {clips} accented clips; load test {load_requests} requests, 0 errors, median {load_p50}, run on the development machine, not on the cloud; nudge delivery {nudge_latency}; phone cost with English speech {cpu_default} of a core and {mem_default}, with Hindi + English {cpu_dual} and {mem_dual}, so that option stays off; {total_tests} automated tests; fusion weights 0.40, 0.30 and 0.30 for behaviour, chat and voice, with no genre factor (score version {score_version}).\n\nLIKELY QUESTIONS:\nQ: The poster says games are detected 'silently'. Is the monitoring hidden from the child? A: No. 'Silently' means the child never presses a button; a permanent 'Gaming Monitor Active' notification tells the child that monitoring is on.\nQ: The poster's title says 'prediction'. Does the system predict addiction? A: No. It screens: it turns play, chat and voice into a Low, Some or High concern band with reasons, and it never diagnoses.\nQ: The poster says the server handled 288 parallel requests. Was that the cloud server? A: No. Our load test sent {load_requests} mixed requests from 24 parallel threads, so at most 24 at a time, to the server on our development machine: 0 errors, median {load_p50}. We have not yet re-run it against the cloud server; that is one of our next steps.\nQ: Does every alert and push carry the top four reasons, as the poster says? A: No. The parent dashboard shows the top four measured reasons (SHAP) for each score, and the weekly PDF the top three. A risk alert carries the band and the score, not the reasons; pushes go out for High concern and for tamper, permission and monitoring-silence alerts, and the High-concern push carries just the score.\nQ: The poster says thresholds adapt to parent ratings. Do they change by themselves? A: No. Parents rate alerts Accurate or False alarm, and ml/tune_from_feedback.py turns the ratings into suggested thresholds, moving each by at most 0.05 per run and none on fewer than 5 verdicts. A person applies a suggestion by setting the server's threshold variables, so no threshold moves on its own.\n\nBEFORE PRESENTING: bring the printed A3 poster. Its title reads 'AI Driven Gaming Addiction Prediction System', while the project's title is 'AI-Driven Gaming Addiction Screening System', and it spells Vidisha as 'Vidhisha'; correct both before printing if there is still time. Also on the poster: \"288 parallel requests\" was 288 requests from 24 threads on a development machine; reasons are on the dashboard, not in every alert or push; parent ratings feed a tuner we apply by hand."
+  }
+]

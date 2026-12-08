@@ -1,0 +1,22 @@
+[
+  {
+    "order": 545,
+    "id": "esa_contributions",
+    "heading": "Depth of Understanding",
+    "subheading": "Individual contributions: each of us built, tested and can explain one part",
+    "presenter": "Kaustubh",
+    "kind": "table",
+    "seconds": 60,
+    "skip_if_short": false,
+    "table": {
+      "header": ["Member", "Built", "Code they walk through", "Testing they led"],
+      "rows": [
+        ["Kaustubh Agarwal", "Behaviour, chat and voice models: data, training, calibration, ablations", "compute_behavioral_features; save_chat with the noisy-OR scorer; the voice model", "Model evaluation, ablations, research-integrity guards"],
+        ["Khushee P Kiran", "ChildApp: game detection, sessions, keyboard and accessibility capture, on-phone speech-to-text", "PassiveMonitorService auto start and end; VoiceRecorderService", "ChildApp unit tests; phone and tamper drills"],
+        ["Kanak Goyal", "Backend API and database, authentication, fusion and alerts", "run_prediction (fusion and band); guard and guard_session", "Backend suites on SQLite and Postgres, fuzzing, load test, CI"],
+        ["Vidisha Murali", "ParentApp: dashboard and reasons, alerts with verdicts, nudges, weekly PDF", "AlertTriage and notification routing", "ParentApp unit tests; consent, export and deletion checks"]
+      ]
+    },
+    "notes": "Who did what. Each of us owned one part end to end: built it, tested it, and can open the code for it. Kaustubh: the three models, from data and training to calibration and the ablations, plus the research-integrity guards. Khushee: the ChildApp, from detecting the game and opening and closing sessions to the keyboard and accessibility capture and on-phone speech-to-text, and she ran the phone and tamper drills. Kanak: the backend API and database, authentication, fusion and alerts, with the backend test suites on both databases, fuzzing, the load test and CI. Vidisha: the ParentApp, from the dashboard and its reasons to alerts with verdicts, nudges and the weekly PDF, plus the consent, export and deletion checks. Ask any of us about our own code."
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "order": 300,
+    "use": "demo_overview",
+    "heading": "Project Demonstration",
+    "steps": [
+      {
+        "title": "User interface",
+        "body": "ChildApp: home, daily check-in, Mira counsellor chat. ParentApp: dashboard, alerts, chat and emotion views.",
+        "result": "Two real phones, live cloud server."
+      },
+      {
+        "title": "Module-wise functionality",
+        "body": "Chat and voice capture, scoring with reasons, alert ratings, nudges, weekly PDF, tamper alerts.",
+        "result": "Chat capture off: parent alerted within seconds."
+      },
+      {
+        "title": "Module integration, end to end",
+        "body": "Open Roblox: session starts in {session_autostart}. Type and speak. Close it: session ends {session_autoend} later.",
+        "result": "Score, reasons, alert reach the parent, who rates it; nudge back in {nudge_latency}."
+      }
+    ],
+    "subheading": "The whole loop runs on real phones: child phone, cloud, parent phone",
+    "footer": "Recordings on the next slide; a live run on the two phones if the panel wishes. The child's earlier history is seeded demo data.",
+    "notes": "This slide maps our demonstration to the template's criteria. Interface: both apps on real phones, talking to our deployed server. Modules: capture, scoring with reasons, alert ratings, nudges, the weekly PDF and tamper alerts. Integration: open Roblox and a session starts by itself; type and speak; close the game, and the parent sees the score, its reasons and an alert to rate. The recordings on the next slide show this; if the panel would like it live, we run the same loop on our two phones.\n\nNUMBERS BEHIND THIS SLIDE: Session auto-start {session_autostart} after the game opens; auto-end {session_autoend} after it closes; a parent nudge reaches the child in {nudge_latency} (DEMO_RUNBOOK section 3). Code: the ChildApp's PassiveMonitorService runs the usage-stats loop, the end-of-session grace period, the nudge loop, and an immediate heartbeat whenever a capture permission changes, which is why the Accessibility tamper reaches the parent within seconds. backend/app.py run_prediction() fuses the channels and computes the SHAP reasons (SHAP splits one score into each feature's share); _maybe_create_alert() raises an alert only at Some or High concern. Served score: version {score_version}, genre weight removed {genre_removed_on}. Seeded history: backend/seed_demo.py SESSION_PLAN writes Arjun's past sessions and their scores by hand, so those past scores are not model outputs.\n\nLIKELY QUESTIONS:\nQ: Is this real data? A: In the child recording, the earlier history and its scores are seeded demo data from our seed script; the Roblox session in it was detected, captured and scored by the deployed models. In a live run, today's session is scored live in the same way.\nQ: What if the server or the Wi-Fi fails during a live run? A: We wake the free server from its health page before the slot; if it still stalls we switch to the laptop backend over USB, or we play the recordings, which show each app on its own.\nQ: Is the genre weight still in this score? A: No. Since {genre_removed_on} the served score is version {score_version}, without it, and parents get a one-time in-app note; Kaustubh can explain why. The recordings were made earlier, so the percentages they show still include the old weight.\n\nLIVE RUN ORDER (only if the panel asks for a live run; about six minutes; the timed script at the top of DEMO_RUNBOOK): Before the slot, open the /api/health page until models_loaded is true and check that the demo family loads; both phones charged and on Wi-Fi. (A) Parent tour on seeded data, Vidisha: Arjun's dashboard (after a fresh reseed: Today, Some concern, about 55%; the 14-day trend climbing to High concern, 85%, yesterday) and the 'Latest session factors & daily signals' card, the SHAP reasons; rate the seeded alert 'Arjun reached High concern — score 85%.' Accurate and point at the agreement banner; Chat Analysis and Emotion Insights; Settings, 'What we can and can't see'. (B) Child phone, Khushee: Home, the daily check-in and one line to Mira; open Roblox and let the session start by itself; type one line on our Wellbeing Keyboard and say one sentence; close Roblox, and while the session ends and is scored (about 25 seconds) Vidisha downloads the weekly PDF. Vidisha pulls to refresh, shows the new session and its reasons, rates its alert (raised only at Some or High concern), then sends 'Time to take a break' and it lands on the child phone in about 12 seconds. (C) Tamper: Logout asks for the parent PIN and refuses a wrong one; turn Accessibility off, show 'Monitoring degraded — chat capture off' and the permission alert, then turn it back on. If the one-time note about the new score version appears, explain it in one line. Behind schedule: cut Emotion Insights, then the check-in, then Mira; never the live loop or the permission alert."
+  },
+  {
+    "order": 310,
+    "id": "esa_demo_videos",
+    "heading": "Project Demonstration",
+    "subheading": "Both apps, recorded on real phones against our deployed cloud server",
+    "presenter": "Khushee",
+    "kind": "video",
+    "seconds": 25,
+    "skip_if_short": false,
+    "videos": [
+      {
+        "path": "docs/esa/media/child_demo.mp4",
+        "label": "Child app"
+      },
+      {
+        "path": "docs/esa/media/parent_demo_masked.mp4",
+        "label": "Parent app",
+        "poster_at": 6.0
+      }
+    ],
+    "side_bullets": [
+      "**Child app:** opening Roblox starts a session by itself; the child types in the game on our keyboard; the session ends and is scored.",
+      "**Wellbeing and tamper:** breathing break, Mira, daily check-in; settings and logout need the parent PIN; uninstalling fails.",
+      "**Parent app:** concern band with live status, chat analysis, alerts with Accurate and False-alarm buttons, and the reasons behind a score.",
+      "**Integration:** both apps talk only to the deployed server; a child's logout reaches the parent as a High alert."
+    ],
+    "notes": "Here are both apps at work, recorded on real phones against our deployed server. On the left, the child's phone: opening Roblox starts a session by itself, the child types in the game on our keyboard, and the session ends and is scored. On the right, the parent's phone: the concern band with live status, chat analysis, and alerts the parent can rate. Click a video to play it.\n\nPLAYBACK (not counted in the slide timing): the child recording runs 3 min 20 s and the parent recording 4 min 5 s. Khushee narrates the child recording, Vidisha the parent one. If time is short, play the child recording from 0:36 to 2:16 (Roblox, typing, the session starting and ending) and the parent recording from 1:00 to 1:50 (an alert arriving with its rating buttons, then a High tamper alert). In the parent recording the flagged swear word in Chat Analysis is masked from 0:39.5 to 0:52.5.\n\nCHILD RECORDING (the phone's clock reads Tue 1 Sep 2026; seeded demo family): 0:00 sign-in with the child's PIN; 0:08 home with the daily limit, the streak and a mindful-break card; 0:16 the child's dashboard and 0:20 the session history (seeded demo history); 0:36 Roblox opened; 1:24 typing in Roblox's chat on our keyboard (note its Hindi key); 1:44 home shows 'Session active: Roblox', started by itself; 1:48 the one-minute breathing break; 2:04 Mira, our rule-based wellbeing chat, and at 2:12 a banner that the Roblox session ended at Low concern; 2:20 the daily check-in; 2:28 settings ask for the parent PIN; 2:40 settings: family code, server URL, 'Connected! Models OK', Manage Games; 3:00 logging out asks for the parent PIN; 3:08 an uninstall attempt, which Android reports as unsuccessful at 3:16, beside the session-ended notification (Low concern, 22%).\n\nPARENT RECORDING (the phone's clock reads Sun 30 Aug 2026; a different child profile): 0:04 dashboard: Some concern, with live status (playing now, monitoring active, uninstall-protected, voice capture active); 0:08 the suggested daily limit; 0:12 peer comparison; 0:16 which channels were analysed, and the screening disclaimer; 0:20 the 14-day trend and top games; 0:32 settings: server URL, test connection, delete this child's data; 0:40 chat analysis: typed and spoken lines, Hindi script, flagged samples with their scores; 1:06 an alert arrives as a notification and at 1:17 appears in Alerts with Accurate and False-alarm buttons, under the agreement banner; 1:41 a High alert: the child logged out of the monitoring app; 2:24 the dashboard refreshes; 3:16 the latest session's factors, the SHAP reasons (rapid re-login pushed the score up; weekly play time pulled it down); 3:20 the alert list.\n\nHONEST CAVEATS: The two recordings come from different child profiles, so the parent recording does not show the child recording's session. Both were made before score version {score_version} ({genre_removed_on}): no app code has changed since (the last commit touching the Android apps is 18 Aug 2026), but the scores computed live in them used the old genre weight. The child recording's earlier history is seeded demo data; its Roblox session was detected and scored by the deployed server. Parent 0:08: the suggested-limit card says \"reduce from 0.0h to 0.5h daily\", a wording bug when the child plays under half an hour a day. Child 2:40: the Hindi + English speech toggle was switched on for this recording; it is off by default.\n\nLIKELY QUESTIONS:\nQ: Why recordings and not a live demo? A: The free server sleeps and venue Wi-Fi is unpredictable, so the recordings make sure the panel sees every step; with our two phones we can also run it live on request.\nQ: Is Mira an AI model? A: No, although the app's subtitle says \"Your AI wellness companion\". Mira is rule-based: the server sorts the child's message into an intent, such as tired or craving, and replies with fixed supportive text, sometimes adding a line about the child's healthy streak or high recent risk (backend/app.py counselor_chat()). The subtitle should say \"wellness companion\"; we will correct it.\nQ: Does the parent read the child's messages? A: Only the child's own typed lines and transcribed speech in monitored games, scored, with flagged samples in Chat Analysis; never other players' messages or password fields, and uploaded audio is deleted after analysis.\nQ: What stops the child from uninstalling or logging out? A: Device Admin makes the app uninstall-protected (3:08 in the child recording); logout and settings need the parent PIN; and a logout reaches the parent as a High alert (1:41 in the parent recording)."
+  },
+  {
+    "order": 320,
+    "id": "esa_demo_execution",
+    "heading": "Project Demonstration",
+    "subheading": "It runs under demonstration conditions: live server, real phones, a real family",
+    "presenter": "Khushee",
+    "kind": "table",
+    "seconds": 40,
+    "skip_if_short": false,
+    "table": {
+      "header": [
+        "Condition",
+        "How we ran it",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Production settings, live server",
+          "Every app flow replayed with real tokens and login enforced, on a throwaway database; every screen's endpoint probed on the live server",
+          "Sweep: 89/89 checks after score version {score_version}; live probe: 25 checks, re-run before each demo"
+        ],
+        [
+          "Real phones, a real game",
+          "Every screen and tamper drill, by hand, on real phones; Roblox sessions",
+          "Session opens in {session_autostart}, closes {session_autoend} after play; nudge arrives in {nudge_latency}; 3 defects only real-device use revealed (one a server out-of-memory), all fixed"
+        ],
+        [
+          "Phone cost during play",
+          "Galaxy M52: two 15-minute Roblox sessions, sampled every minute",
+          "{cpu_default} of one core, {mem_default}; no thermal throttling"
+        ],
+        [
+          "Many requests at once",
+          "{load_requests} mixed requests from 24 parallel threads; our server on a laptop, not the cloud",
+          "No errors; median {load_p50}, 95th percentile {load_p95}"
+        ],
+        [
+          "A real family",
+          "{pilot_days}-day consented family pilot on the deployed system",
+          "{pilot_sessions} sessions scored; screens disagreeing on risk found, fixed and pinned by a test"
+        ]
+      ],
+      "col_widths_in": [
+        2.5,
+        4.9,
+        4.7
+      ]
+    },
+    "footer": "On every push, CI reruns {total_tests} automated tests and {ml_guards} research-integrity guards (SQLite and Postgres 16, both apps).",
+    "notes": "Does it work under the conditions we demonstrate in? With production login settings, our functional sweep passes all 89 checks after the score change, and before each demo a 25-check probe hits every screen's endpoint on the deployed server. On real phones, a Roblox session opens in {session_autostart} and closes {session_autoend} after play, and testing every screen by hand found three bugs our API tests had missed, all fixed. Capture costs {cpu_default} of one core. {load_requests} requests from 24 threads, against our server on a laptop, caused no errors. And one consented family used it for all {pilot_days} days (a second withdrew in the first week): {pilot_sessions} sessions were scored.\n\nNUMBERS BEHIND THIS SLIDE: Condensed from the Review-3 test plan (docs/review3/30_demo_testplan.json) and TESTING.md. Production-mode functional sweep (backend/scripts/functional_sweep.py, AUTH_ENFORCE=1, real tokens, run in-process against a throwaway database, not the cloud): 89 checks, 89/89 after score version {score_version} (re-run 24 Nov 2026, TESTING.md). Live-cloud probe (backend/scripts/cloud_e2e.py): 25 checks against the deployed Render server, every screen's endpoint with real parent and child tokens plus the 401 and 403 login guards; it needs the live server and the demo family's logins, so it runs before demos and after changes, not in CI. Real-phone timings: session auto-start {session_autostart}, auto-end {session_autoend}, nudge {nudge_latency} (DEMO_RUNBOOK section 3); cold start {cold_start}. Real-device pass (PROJECT_PAPER §6.8): three phone-found defects, a launch crash on Android 12+, a 512 MB server out-of-memory under live voice load and a repeating notification, all fixed by 10 Jun. Device drill, 18 Aug 2026, Galaxy M52 5G: default capture {cpu_default} of one core, {mem_default}, thermal status 0; Hindi plus English speech-to-text {cpu_dual}, {mem_dual}, which failed our gate and stays off by default. Load test (PROJECT_PAPER §6.7, development machine): {load_requests} mixed requests, 24 threads, 0 errors, median {load_p50}, 95th percentile {load_p95}; re-run on {load_rerun_date} after score version {score_version}: median {load_rerun_p50}, 95th percentile {load_rerun_p95}. Family pilot 6–28 Jul 2026, {pilot_days} days, {pilot_sessions} completed sessions; on 19 Jul one risk headline on every screen, pinned by a test. CI: {backend_tests} backend + {android_tests} Android = {total_tests} automated tests, plus {ml_guards} guards.\n\nLIKELY QUESTIONS:\nQ: Why is the live probe not in CI? A: It needs the live server and the demo family's logins, so we run it before demos and after changes. The production-mode sweep could join CI cheaply; that is a fair next step.\nQ: Was the load test run on the live server? A: No, on the development machine, because the free tier has tight memory and database-compute limits. Repeating it on the deployed server after each deploy is an open step.\nQ: Why CPU instead of battery drain? A: In the 18 Aug drill the phone was on USB for adb, and Android's battery attribution reads zero while charging, so we report per-app CPU time, the input Android's own drain estimate uses (PROJECT_PAPER §9). A direct reading on 7 Dec, from Android's own battery screens with the child's phone unplugged and in power saving mode, put the ChildApp at 0.8% of that day's battery against Roblox's 5.2%, and the ParentApp at 0.7% on the parent's phone: one evening, one phone of each kind, so order of magnitude only (report Section 8.8, Figures 8.8–8.9)."
+  },
+  {
+    "order": 330,
+    "id": "esa_demo_datasets",
+    "heading": "Project Demonstration",
+    "subheading": "Data set creation: a survey-grounded simulator, real corpora, our own survey",
+    "presenter": "Kanak",
+    "kind": "twocol",
+    "seconds": 45,
+    "skip_if_short": false,
+    "cols": [
+      {
+        "title": "Training data we built",
+        "bullets": [
+          "**Behaviour simulator:** 25,000 profiles in three bands, 35% Low, 40% Some and 25% High concern.",
+          "**Grounded in real data:** weekly hours per band follow the 11,731 gamers aged 24 or under in a real survey of 13,464; pattern features are hand-set priors.",
+          "**Hard on purpose:** 3,750 ambiguous border profiles carry either label, plus feature noise: 23,000 train and 5,750 test rows.",
+          "**Chat:** five real corpora around CONDA Dota 2 chat; Hindi posts in Devanagari plus a romanised copy; clean Hindi sentences added because friendly Devanagari chat scored 0.78–0.88."
+        ]
+      },
+      {
+        "title": "Validation data we collected: IGDS9-SF survey",
+        "bullets": [
+          "**Form:** anonymous, adults only, consent statement first; 9 IGDS9-SF items, 7 pattern questions, weekly hours, genre, an attention check.",
+          "**Rules fixed beforehand:** 18 or over, currently playing, attention check passed, IGDS9-SF complete.",
+          "**Collected** 7–9 Aug 2026, plus 22 late replies folded in by a rule set in advance: {n_raw} raw, {n_usable} usable, {n_scored} scored.",
+          "**Scored as served:** answers mapped to the ten features, then the deployed model, unchanged."
+        ]
+      }
+    ],
+    "footer": "Behaviour labels are simulated, so {beh_acc} measures the simulator; the survey is where the score meets real people.",
+    "notes": "Data set creation. No public dataset pairs children's phone play logs with gaming-disorder labels, so for behaviour we wrote a simulator: three concern bands whose weekly hours follow a real survey of 11,731 young gamers, plus 3,750 deliberately ambiguous profiles, so the task is not trivially easy. For chat we assembled five real corpora around Dota 2 game chat, added a romanised copy of the Hindi posts, and added clean Hindi sentences because friendly Devanagari chat was scoring as toxic. To test the score on real people, we ran our own anonymous adult survey with the IGDS9-SF, under exclusion rules fixed in advance: {n_raw} replies, {n_scored} scored by the served model, unchanged.\n\nNUMBERS BEHIND THIS SLIDE: All from the report's Chapter 6 (Datasets; External Validation Design) and the Review-3 training-data slide. Behaviour (ml/retrain_models.py generate_behavior_dataset()): 25,000 profiles, 35% Low, 40% Some, 25% High concern, plus 3,750 ambiguous profiles that blend adjacent bands and carry either label at random, with feature noise; 23,000 training and 5,750 test rows. Weekly hours per band come from percentile segments of the Gamers & Anxiety survey's 11,731 respondents aged 24 or under (13,464 in all); an open IGDS9-SF dataset of 11,191 League of Legends players gives the 6.4% base rate in the disordered range, which motivates precision-first alerts. Pattern features are hand-set priors: the high-concern late-night prior of 0.60 lies above the 90th percentile (0.36) of students' late-night phone share in the open StudentLife data. Chat: a general toxicity corpus of 185,312 rows (86% Jigsaw Wikipedia comments); CONDA Dota 2 chat, its training split learned and its validation split (7,721 lines, 21.5% toxic) never trained on; Davidson tweets (24,783); HASOC 2019 Hindi (4,665 posts) in Devanagari and in a colloquial romanisation made with indic-transliteration, {hindi_heldout_rows} rows held out; 8,000 clean Hindi Wikipedia sentences in both scripts. Voice (Modules section): {voice_corpora} corpora, 9,817 clips, {voice_speakers} speakers, {voice_languages} languages, labels mapped to angry, excited, frustrated and neutral, every speaker on one side of each split. Survey: anonymous web form, consent statement first, no names, e-mail addresses or identifiers; nine IGDS9-SF items, seven pattern questions, weekly hours, main genre, toxic-chat frequency and an attention check; exclusions written into the analysis script beforehand; recruitment 7–9 Aug 2026; a passive batch of 22 later responses (13–20 Aug) was folded in under a rule set before any arrived, it lowered the headline, and the lower value is the one we report; {n_raw} raw, {n_usable} usable, {n_scored} scoreable; answers map to band midpoints and pass through the same scaler, calibrated forest and score formula that serve parents.\n\nLIKELY QUESTIONS:\nQ: Why not use a real behaviour dataset? A: None pairs per-session phone logs with severity labels; we inspected two Kaggle candidates and rejected both, one as synthetic and one because its labels measure engagement, not severity. The survey is where our score meets real people.\nQ: Doesn't the simulator decide what the model learns? A: Yes, which is why {beh_acc} is reported as separability of the simulation, not accuracy for children; the ambiguous border profiles build a ceiling into the data, and the real check is the survey (rank correlation {rho}).\nQ: Was the survey ethics-approved? A: No ethics-committee review. It was anonymous, adults-only and consent-gated, and our guide was notified in writing on 14 Aug 2026 while the form was open; we claim nothing more.\nQ: Why fold in the late batch? A: A rule fixed before any late reply arrived said to include it; it lowered the headline correlation, and we report the lower value."
+  }
+]

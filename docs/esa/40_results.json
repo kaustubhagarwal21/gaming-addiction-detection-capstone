@@ -1,0 +1,78 @@
+[
+  {
+    "order": 400,
+    "use": "results_summary",
+    "heading": "Results and Discussion",
+    "subheading": "Survey size and alert precision met their targets; four misses have measured causes",
+    "table": {
+      "header": [
+        "Module",
+        "Initial estimate (source)",
+        "Actual result",
+        "Deviation and reason"
+      ],
+      "rows": [
+        [
+          "Behaviour model",
+          "None for this model (Phase-1 deck: 80–90% for the whole system, by game type)",
+          "{beh_acc} on held-out simulated labels",
+          "Met only on simulated labels; real accuracy unknown"
+        ],
+        [
+          "Survey validation",
+          "≥ 50 adults; ρ ≈ 0.5–0.7, illustrative; ~6% disordered (Validation Plan)",
+          "{n_scored} adults; ρ {rho} {rho_ci}; {prevalence_k} disordered case",
+          "Size met; ρ lower (banded answers, narrow severity range); too few cases for cut-off accuracy"
+        ],
+        [
+          "Genre weight",
+          "Genre changes risk: weights 0.70 to 1.25 (Review 2)",
+          "No evidence of a genre difference: p {genre_p} at {genre_power} power",
+          "Not in the validated score: removed in score version {score_version}"
+        ],
+        [
+          "Chat alerts",
+          "≥ 0.95 alert precision in English and both Hindi scripts (Hindi adoption bar)",
+          "{chat_p_deployed}; Hindi {hindi_p_deva} / {hindi_p_roman}; recall {chat_r_deployed} at {alert_threshold}",
+          "Met (0.95 was read off this held-out curve); recall is the price"
+        ],
+        [
+          "Voice emotion",
+          "No prior target",
+          "{voice_acc} on unseen speakers, 4 emotions",
+          "Random split read {voice_random_split} by memorising voices"
+        ],
+        [
+          "Hindi + English speech-to-text",
+          "< 2× default CPU, < 400 MB (gate set 7 Aug)",
+          "{cpu_dual} CPU, {mem_dual}",
+          "Two recognisers per clip: kept off by default"
+        ]
+      ],
+      "col_widths_in": [
+        1.9,
+        3.4,
+        3.2,
+        3.6
+      ]
+    },
+    "notes": "Did our results match our estimates? We list an estimate only where one was written down before measuring. Our Phase-1 deck guessed 80 to 90 percent for the whole system, by game type; the behaviour model had no target of its own and reaches {beh_acc}, on simulated labels. The validation plan asked for at least 50 adults; we scored {n_scored}, with a correlation of {rho}. The plan illustrated a correlation of 0.5 to 0.7; we got {rho}, because answers came in bands and only two of 104 respondents scored 32 or more. It also expected about six percent in the disordered range; we found {prevalence_k} person, so accuracy at a clinical cut-off cannot be computed. Two misses changed the product. Our Review 2 score weighted genres from 0.70 to 1.25; the survey found no evidence of a genre effect, so score version {score_version} drops the weight. And Hindi plus English speech-to-text failed a phone gate we fixed before measuring, so it stays off. Chat had one, at least 0.95 precision in every script, and met it; voice had none. The next slide compares them with other methods.\n\nNUMBERS BEHIND THIS SLIDE: Phase-1 approval deck (UE23CS320A, page 17; capstone/Phase 1-review1 PDF): 'Expected Accuracy: 85–90%' for competitive games with chat and voice, 80–85% for casual games, a whole-system guess made before any data existed. Behaviour: {beh_acc} (95% CI {beh_acc_ci}), macro-F1 {beh_f1}, 5-fold cross-validation {beh_cv}, on held-out synthetic labels. docs/VALIDATION_PLAN.md: target N ≥ 50, 100+ good; at the ~6% base rate, 50–100 responses hold only ~3–6 disordered cases; the script refuses cut-off metrics below 10 cases. Survey: {n_raw} raw, {n_usable} usable, {n_scored} scored; ρ {rho} {rho_ci}; {prevalence_k} respondent at 36 or more; about 157 usable responses give 10 cases at the 6.4% base rate (open Latin-American IGDS9-SF data, n = 11,191). Genre: the Review 2 pseudocode multiplied the score by genre_weight(game), 0.70 to 1.25; Kruskal-Wallis H {genre_H}, p {genre_p} across {genre_groups} genres, power {genre_power}; removal moves {genre_band_shift} of {pilot_sessions} pilot bands. Chat, deployed model on held-out real gaming chat: precision {chat_p_deployed}, recall {chat_r_deployed} at {alert_threshold}. Voice: {voice_acc} on unseen speakers, {voice_random_split} under a random split, a {voice_leak_gap}-point leak. Phone gate written into TESTING.md on 7 Aug 2026, before the 18 Aug drill: CPU under 2× the default, RAM under ~400 MB, no thermal throttling; Hindi plus English ({cpu_dual}, {mem_dual}) failed the first two. Not on the slide: the plan also refitted the band cut-offs on the survey; agreement was weak (κ {kappa}) and the upper cut-off ({t2_refit}) moved 0.12 when a late batch of 22 arrived, so it was measured, not applied.\n\nLIKELY QUESTIONS:\nQ: Is the behaviour model accurate? A: Only on labels we simulated, which shows the model learns the simulation. Accuracy on real children is unknown; the survey shows the score carries meaning in adults (ρ {rho}).\nQ: Why only one respondent in the disordered range? A: It was a convenience sample of adult volunteers, about 80% aged 18 to 24, while the 6% expectation came from a large population survey. About 157 usable responses would give the 10 cases needed.\nQ: The plan also refitted the band cut-offs from the survey. Why not use them? A: Agreement was weak (κ {kappa}) and the upper cut-off moved 0.12 when one late batch of 22 arrived, so we measured it and did not ship it."
+  },
+  {
+    "order": 410,
+    "use": "results_comparative",
+    "heading": "Results and Discussion",
+    "notes": "The template asks for comparison with other methods; here are three. Behaviour, on simulated labels: screen-time hours alone reach {beh_screen_only}; our ten features {beh_acc}; the five pattern features alone {beh_pattern_only}, ahead of the five volume features at {beh_volume_only}. Chat, on held-out real gaming chat, measured as PR-AUC, ranking quality when toxic lines are rare: our small TF-IDF model scores {chat_prauc}; toxic-BERT, a 110-million-parameter transformer trained on Wikipedia comments, {toxic_bert}; our own first, general-data model {chat_original}. The served model itself reads {chat_prauc_served} on the same split; {chat_prauc} is the same recipe retrained under the ablation protocol, which is what toxic-BERT is compared with. Data from the right domain beat model size. Voice is where we lose: on the same unseen speakers, wav2vec2 speech embeddings reach {voice_emb} against 0.553 for our 36 hand-made features, but they do not fit our 512 MB server. The deployed voice model scores {voice_acc}; a random split would have claimed {voice_random_split}.\n\nNUMBERS BEHIND THIS SLIDE: Behaviour (docs/ablation_results.json; held-out synthetic labels; bootstrap 95% CIs): all 10 features {beh_acc} {beh_acc_ci}; pattern only {beh_pattern_only}; volume only {beh_volume_only}; screen-time hours only {beh_screen_only}; all 20 including derived proxies {beh_all20}. Chat (CONDA held-out validation split, ablation protocol): ours PR-AUC {chat_prauc} {chat_prauc_ci}, ROC-AUC {chat_roc}; toxic-BERT (unitaryai/detoxify, Jigsaw-trained, about 110M parameters) {toxic_bert}, and at a precision of at least 0.95 its recall is only 0.12; original general-only, word-only recipe {chat_original}. Keep the chat views apart: deployed alerts are precision {chat_p_deployed} / recall {chat_r_deployed} at {alert_threshold}; the ablation protocol's own operating point is {chat_p_alert_abl} / {chat_r_alert_abl}. Voice headroom (docs/voice_headroom.json): one speaker-independent split, original clips, no augmentation for either model: 36 features 0.553 (no key), frozen 1024-d wav2vec2 embeddings {voice_emb}; not served because of the 512 MB server (PROJECT_PAPER.tex, Representation headroom). Deployed voice: {voice_acc} on unseen speakers ({voice_corpora} corpora, {voice_speakers} speakers, {voice_languages} languages); random split {voice_random_split}, a {voice_leak_gap}-point leak. The voice ablation protocol reads {voice_acc_abl}; never swap these three voice numbers.\n\nLIKELY QUESTIONS:\nQ: Isn't toxic-BERT handicapped, since it never saw gaming chat? A: Deliberately: it is the off-the-shelf model we could have deployed, and the question was whether size beats domain data. A transformer fine-tuned on gaming chat is untested future work, and it would still have to fit a 512 MB, CPU-only server.\nQ: The behaviour baselines are scored on labels you simulated. Doesn't the simulator pick the winner? A: It could, so we asked the same question of real adults: pattern features beat volume features there too ({pattern} vs {volume}, next slide).\nQ: Why ship voice at {voice_acc}? A: Its prior weight is the lowest (0.30), a clip without speech counts as missing, and the parent app calls emotions rough estimates. But with no chat captured it carries 43% of the score, and on the pilot it moved about a third of bands, so a stronger speech model that fits the server is our named next step."
+  },
+  {
+    "order": 420,
+    "use": "results_validation",
+    "heading": "Results and Discussion",
+    "notes": "This is our external check on real people. {n_scored} anonymous adult gamers answered the IGDS9-SF, the standard nine-item gaming-disorder questionnaire, and described how they play. We mapped their answers to our ten features and scored them with the deployed behaviour model, unchanged. The score correlates with their questionnaire total at {rho}, a moderate rank correlation, and holding screen time fixed barely moves it: {partial}. The strongest result is the paired one at the bottom: the five pattern features, like late-night play and quick re-logins, beat the five volume features, like daily hours, by {contrast}, and that interval excludes zero. Our lead over plain hours, {delta}, just touches zero, so we call it suggestive. What this does not show: accuracy at a clinical cut-off, with only {prevalence_k} respondent in the disordered range; anything about children; or the chat and voice channels.\n\nNUMBERS BEHIND THIS SLIDE: docs/survey_validation.json and docs/survey_extras.json (ml/eval_behavior_survey.py, ml/eval_survey_extras.py). {n_raw} raw, {n_usable} usable, {n_scored} scored. Served behaviour score ρ {rho} {rho_ci}; screen time partialled out {partial} {partial_ci}; pattern composite {pattern} {pattern_ci}; volume composite {volume} {volume_ci}; screen-time hours {rho_hours} {rho_hours_ci}. Paired bootstrap on the same respondents: pattern minus volume {contrast} {contrast_ci}, pattern ahead in {p_pattern_better} of resamples; score minus hours {delta} {delta_ci}, ahead in {p_model_better}. Robustness: dropping 9 straight-liners gives {robust_rho} (n {robust_n}). Chat premise: toxic-chat involvement vs IGDS9-SF ρ {chat_premise}. {prevalence_k} respondent at 36 or more, so no sensitivity or specificity (about 157 usable responses needed at the 6.4% base rate). A late batch of 22 arrived after active recruiting stopped; a rule fixed in advance folded it in, it lowered the headline, and the lower value is the one we report. The validated computation is the behaviour channel only: no genre weight, no chat or voice, no band cut-offs. Pattern = late-night share, longest streak, binge sessions, average break, rapid re-logins; volume = daily hours, weekly hours, sessions per day, average session length, days played per week.\n\nLIKELY QUESTIONS:\nQ: Is ρ {rho} strong enough to matter? A: It is moderate: enough to say the score carries meaning, not enough to judge any individual. Hours alone give {rho_hours}, and that interval includes zero.\nQ: These are self-reports mapped to features, not phone data. Does it count? A: It tests the deployed model, unchanged, on real people's play patterns, but without device telemetry; pairing parents' IGDS9-SF answers with measured play is the next study, and it needs ethics approval first.\nQ: Did the survey have ethics approval? A: No ethics-committee review. It was anonymous and adults-only, and its design was notified to our guide in writing on 14 Aug 2026, while the form was open; we claim nothing more.\nIf asked why 0.330 − 0.128 is not 0.199: +0.199 and +0.167 are the means of the paired bootstrap differences; subtracting the printed point estimates gives 0.202 and 0.170, inside the same intervals."
+  },
+  {
+    "order": 430,
+    "use": "results_fairness_limits",
+    "heading": "Results and Discussion"
+  }
+]
