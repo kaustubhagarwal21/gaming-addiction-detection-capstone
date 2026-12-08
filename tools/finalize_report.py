@@ -10,10 +10,11 @@ This script drives Microsoft Word 16 through COM (pywin32) to do that:
 
   1. start a private, invisible Word instance (DispatchEx, so a Word window the user
      already has open is never touched) with every dialog suppressed;
-  2. open the .docx, update all fields in every story (body, headers, footers), then
-     update every table of contents - the main TOC and the two TOC fields that build
-     the List of Figures / List of Tables - twice, because filling the TOC can push
-     later pages down and change the very numbers it lists;
+  2. open the .docx and update all fields in every story (body, headers, footers) -
+     among them the PAGEREF fields that give the page numbers in the table-format
+     Table of Contents, List of Figures and List of Tables - plus any Word TOC field,
+     twice, because filling the lists can push later pages down and change the very
+     numbers they show;
   3. save the .docx in place and export the PDF;
   4. close the document and quit Word in a finally block, and as a last resort kill
      any WINWORD.EXE process that this script started and that is still running.

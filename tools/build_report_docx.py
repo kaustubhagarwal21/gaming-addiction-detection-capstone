@@ -64,9 +64,9 @@ COURSE = 'UE23CS441A'
 TEAM = [('Kaustubh Agarwal', 'PES1UG23CS291'), ('Khushee P Kiran', 'PES1UG23CS303'),
         ('Kanak Goyal', 'PES1UG23CS279'), ('Vidisha Murali', 'PES1UG23CS681')]
 GUIDE = 'Prof. Shridevi Sawant'
-# Not recorded anywhere in the repository: confirm with the guide, then write it here
-# (e.g. 'Assistant Professor'). While None, the pages print a yellow "Designation".
-GUIDE_DESIGNATION = 'Professor'
+# Printed on the line below the guide's name (title page, certificate) and after it in the
+# declaration. While None, the pages print a yellow "Designation".
+GUIDE_DESIGNATION = 'Associate Professor of Practice'
 PERIOD = 'August – Dec, 2026'          # wording of the title-page/certificate/declaration templates
 FOOTER_PERIOD = 'Aug – Dec 2026'       # wording the guidelines give for the running footer
 CHAPTER_LABEL = 'CHAPTER {n}'          # the p09 template prints 'CHAPTER-1'; change here if asked
@@ -76,7 +76,8 @@ CHAPTERS = [('1', '01_introduction.md'), ('2', '02_problem_statement.md'),
             ('3', '03_literature_review.md'), ('4', '04_requirements.md'),
             ('5', '05_system_design.md'), ('6', '06_methodology.md'),
             ('7', '07_implementation.md'), ('8', '08_results.md'), ('9', '09_conclusion.md')]
-APPENDICES = [('A', 'appendix_a_abbreviations.md'), ('B', 'appendix_b_user_manual.md')]
+APPENDICES = [('A', 'appendix_a_abbreviations.md'), ('B', 'appendix_b_user_manual.md'),
+              ('C', 'appendix_c_survey.md')]
 
 # --------------------------------------------------------------------------- format
 BODY_FONT = 'Times New Roman'
@@ -784,6 +785,35 @@ def add_field(par, instr, placeholder='', **run_fmt):
     fld_run(el)
 
 
+_BOOKMARK_ID = [100]
+
+
+def add_bookmark(par, name):
+    """Wrap a paragraph's content in a bookmark. Names that start with '_' are hidden
+    from Word's bookmark list and are not exported as PDF bookmarks."""
+    _BOOKMARK_ID[0] += 1
+    start, end = OxmlElement('w:bookmarkStart'), OxmlElement('w:bookmarkEnd')
+    start.set(qn('w:id'), str(_BOOKMARK_ID[0]))
+    start.set(qn('w:name'), name)
+    end.set(qn('w:id'), str(_BOOKMARK_ID[0]))
+    ppr = par._p.find(qn('w:pPr'))
+    if ppr is not None:
+        ppr.addnext(start)
+    else:
+        par._p.insert(0, start)
+    par._p.append(end)
+
+
+def anchor_link(par, text, bookmark, **run_fmt):
+    """A run of text that links to a bookmark in the same document (black, no underline)."""
+    run = fmt_run(par.add_run(text), **run_fmt)
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('w:anchor'), bookmark)
+    link.set(qn('w:history'), '1')
+    run._r.addprevious(link)
+    link.append(run._r)
+
+
 def pformat(p, align=None, before=None, after=None, line=None, keep_next=None, left=None,
             first=None, page_break=None):
     pf = p.paragraph_format
@@ -906,6 +936,7 @@ def setup_styles(doc):
     para_style(doc, 'List Item 2', align=J, after=3, line=1.5, left=1.6, first=-0.5,
                tabs=[(1.6, TL, NO)])
     para_style(doc, 'Front Text', align=J, after=8, line=1.5)
+    para_style(doc, 'Contents Text', size=11, align=L, before=1, after=1, line=1.0)
     para_style(doc, 'TOC Header', bold=True, align=L, after=8,
                tabs=[(TEXT_W / 2, TC_, NO), (TEXT_W, TR, NO)])
     # TOC entry styles. Level 1 = chapters, References, appendices (bold, template-like
@@ -942,6 +973,9 @@ class Renderer:
         self.units = {u.prefix: u for u in units if u.kind != 'front'}
         self.src = src
         self.unit = None
+        # entries of the three contents tables, in document order:
+        # (level, number, title, bookmark, merged) - see contents_table()
+        self.marks = {'toc': [], 'fig': [], 'tab': []}
 
     # ---------------------------------------------------------------- inline text
     def where(self, ln):
@@ -1098,10 +1132,21 @@ class Renderer:
             p.paragraph_format.page_break_before = True
         return p
 
+    def mark(self, p, kind, level, num, title, merged=False):
+        """Bookmark a heading or caption paragraph and remember it for its contents table
+        (kind: toc, fig or tab); the table's PAGEREF field points at the bookmark."""
+        bm = f'_Rpt{kind.capitalize()}{len(self.marks[kind]) + 1:04d}'
+        add_bookmark(p, bm)
+        self.marks[kind].append((level, num, title, bm, merged))
+
     def render_unit(self, u):
         self.unit = u
         label = CHAPTER_LABEL.format(n=u.num) if u.kind == 'chapter' else f'APPENDIX {u.num}'
-        self.chapter_heading(label, u.title)
+        p = self.chapter_heading(label, u.title)
+        if u.kind == 'chapter':
+            self.mark(p, 'toc', 1, u.num, u.title.upper())
+        else:
+            self.mark(p, 'toc', 1, '', f'{label} {u.title.upper()}', merged=True)
         for b in u.blocks:
             getattr(self, 'r_' + b['t'])(b)
 
@@ -1119,6 +1164,9 @@ class Renderer:
         if b.get('num'):
             p.add_run(b['num'] + ' ')
         self.inline(p, b['text'], b['line'], code_size=None)
+        level = {'Heading 2': 2, 'Heading 3': 3}.get(style)
+        if level:
+            self.mark(p, 'toc', level, '', p.text.strip())
 
     def r_para(self, b):
         p = self.doc.add_paragraph()
@@ -1144,9 +1192,15 @@ class Renderer:
 
     def caption(self, style, word, b):
         p = self.doc.add_paragraph(style=style)
-        fmt_run(p.add_run(f'{word} {b["num"]}:'), bold=True)
+        prefix = f'{word} {b["num"]}:'
+        fmt_run(p.add_run(prefix), bold=True)
         p.add_run(' ')
         self.inline(p, b['caption'], b['line'], code_size=CAPTION_PT - 1)
+        kind = {'Figure Caption': 'fig', 'Table Caption': 'tab'}.get(style)
+        if kind:
+            # a multi-panel caption 'Title: (a) ..., (b) ...' is listed by its title only
+            title = p.text[len(prefix):].strip().split(': (a)')[0]
+            self.mark(p, kind, 0, b['num'], title)
         return p
 
     def spacer(self):
@@ -1571,13 +1625,70 @@ def front_text_page(doc, r, unit, probs, heading):
     return words
 
 
-def toc_page(doc, heading, columns, instr, page_break=True):
+CONTENTS_COLUMNS = {'toc': 'Chapter No.', 'fig': 'Figure No.', 'tab': 'Table No.'}
+CONTENTS_WIDTHS = [2.6, 12.2, 2.2]                 # cm, = TEXT_W
+
+
+def toc_page(doc, heading, page_break=True):
+    """Heading of a contents list and a placeholder that contents_table() replaces once
+    the body has been rendered (only then are the entries known)."""
     pformat(doc.add_paragraph(heading, style='Front Heading'), page_break=page_break, before=24)
-    p = doc.add_paragraph(style='TOC Header')
-    for k, col in enumerate(columns):
-        p.add_run(('\t' if k else '') + col)
-    add_field(doc.add_paragraph(), instr, 'Right-click and choose Update Field, or run '
-                                          'python tools/finalize_report.py')
+    return doc.add_paragraph()
+
+
+def contents_table(doc, placeholder, kind, entries):
+    """Table of contents, list of figures or list of tables as a bordered table in the
+    department template's three columns (number, title, page). One row per entry: the
+    title links to the bookmarked heading or caption, and the page number is a PAGEREF
+    field to the same bookmark, which Word fills in (tools/finalize_report.py)."""
+    t = doc.add_table(rows=1 + len(entries), cols=3)
+    t.style = doc.styles['Table Grid']
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    tblW = t._tbl.tblPr.find(qn('w:tblW'))
+    if tblW is not None:
+        tblW.set(qn('w:type'), 'dxa')
+        tblW.set(qn('w:w'), str(int(sum(CONTENTS_WIDTHS) / 2.54 * 1440)))
+    for c, w in enumerate(CONTENTS_WIDTHS):
+        t.columns[c].width = Cm(w)
+    C, L = WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT
+    for r, row in enumerate(t.rows):
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement('w:cantSplit'))
+        if r == 0:
+            trPr.append(OxmlElement('w:tblHeader'))       # repeat on every page
+        for c, w in enumerate(CONTENTS_WIDTHS):
+            row.cells[c].width = Cm(w)
+            row.cells[c].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    for c, text in enumerate([CONTENTS_COLUMNS[kind], 'Title', 'Page No.']):
+        cell = t.rows[0].cells[c]
+        par = pformat(cell.paragraphs[0], align=C, before=2, after=2, line=1.0)
+        par.style = doc.styles['Contents Text']
+        fmt_run(par.add_run(text), bold=True)
+        cell._tc.get_or_add_tcPr().insert_element_before(
+            shd_el(GREY_FILL), 'w:noWrap', 'w:tcMar', 'w:textDirection', 'w:tcFitText',
+            'w:vAlign', 'w:hideMark')
+    for r, (level, num, title, bm, merged) in enumerate(entries, start=1):
+        cells = t.rows[r].cells
+        bold = True if level == 1 else None
+        title_cell = cells[0].merge(cells[1]) if merged else cells[1]
+        if not merged:
+            p0 = cells[0].paragraphs[0]
+            p0.style = doc.styles['Contents Text']
+            pformat(p0, align=C)
+            if num:
+                fmt_run(p0.add_run(num), bold=bold)
+        p1 = title_cell.paragraphs[0]
+        p1.style = doc.styles['Contents Text']
+        pformat(p1, align=L, left=0.5 * max(level - 1, 0) if not merged else 0)
+        anchor_link(p1, title, bm, bold=bold)
+        p2 = cells[2].paragraphs[0]
+        p2.style = doc.styles['Contents Text']
+        pformat(p2, align=C)
+        add_field(p2, f'PAGEREF {bm} \\h', '?', bold=bold)
+    placeholder._p.addnext(t._tbl)
+    placeholder._p.getparent().remove(placeholder._p)
+    return t
 
 
 # =========================================================================== main build
@@ -1652,12 +1763,9 @@ def build(src, out, preview):
             words = front_text_page(doc, r, u, probs, u.title.upper() or heading)
             if fname == '00_abstract.md':
                 abstract_words = words
-    toc_page(doc, 'TABLE OF CONTENTS', ['Chapter No.', 'Title', 'Page No.'],
-             r'TOC \o "1-3" \h \z \u')
-    toc_page(doc, 'LIST OF FIGURES', ['Figure No.', 'Title', 'Page No.'],
-             r'TOC \h \z \t "Figure Caption,4"')
-    toc_page(doc, 'LIST OF TABLES', ['Table No.', 'Title', 'Page No.'],
-             r'TOC \h \z \t "Table Caption,4"')
+    placeholders = {'toc': toc_page(doc, 'TABLE OF CONTENTS'),
+                    'fig': toc_page(doc, 'LIST OF FIGURES'),
+                    'tab': toc_page(doc, 'LIST OF TABLES')}
 
     # -- body: one section per chapter, the references and each appendix
     first = True
@@ -1668,7 +1776,7 @@ def build(src, out, preview):
         r.render_unit(u)
     body_section_furniture(new_section(doc), first)
     first = False
-    r.chapter_heading(None, 'REFERENCES')
+    r.mark(r.chapter_heading(None, 'REFERENCES'), 'toc', 1, '', 'REFERENCES', merged=True)
     for key, n in sorted(cites.items(), key=lambda kv: kv[1]):
         p = doc.add_paragraph(style='Reference')
         p.add_run(f'[{n}]\t' + refs[key])
@@ -1677,6 +1785,8 @@ def build(src, out, preview):
     for u in [x for x in body if x.kind == 'appendix']:
         body_section_furniture(new_section(doc), first)
         r.render_unit(u)
+    for kind, placeholder in placeholders.items():
+        contents_table(doc, placeholder, kind, r.marks[kind])
 
     if GUIDE_DESIGNATION is None:
         probs.note('FILL-IN: the guide\'s designation is not recorded in the repository - '

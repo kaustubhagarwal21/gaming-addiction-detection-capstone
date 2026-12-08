@@ -234,6 +234,12 @@ def build():
         for k in ('backend_tests', 'android_tests', 'ml_guards', 'total_tests'):
             if k in TC:
                 N[k] = str(TC[k])
+        AT = TC.get('method', {}).get('android_tests', {})
+        if 'by_app' in AT:
+            N['android_child_tests'] = str(AT['by_app']['ChildApp'])
+            N['android_parent_tests'] = str(AT['by_app']['ParentApp'])
+            N['android_child_classes'] = str(sum(1 for f in AT.get('by_file', {})
+                                                 if f.startswith('android/ChildApp/')))
 
     # ---- hyperparameter studies (ml/hparam_*.py): search on training data only, the
     # test set scored once for the deployed and the search-best config, paired bootstrap.
@@ -421,6 +427,9 @@ _HINT = {
     'genre_removed_on': 'docs/genre_removal.json',
     'backend_tests': 'docs/test_counts.json (run python tools/count_tests.py)',
     'android_tests': 'docs/test_counts.json (run python tools/count_tests.py)',
+    'android_child_tests': 'docs/test_counts.json (run python tools/count_tests.py)',
+    'android_parent_tests': 'docs/test_counts.json (run python tools/count_tests.py)',
+    'android_child_classes': 'docs/test_counts.json (run python tools/count_tests.py)',
     'ml_guards': 'docs/test_counts.json (run python tools/count_tests.py)',
     'total_tests': 'docs/test_counts.json (run python tools/count_tests.py)',
     'report_pp': 'docs/CAPSTONE_REPORT.pdf (build the report first)',
