@@ -6,7 +6,7 @@
 `tools/build_pes_review3_deck.py` from `docs/review3/*.json`. **Everyone presents and is graded
 individually**, so each person presents the modules they own. Every slide's speaker notes start
 with `[Presenter: …]`, then what to say, the numbers behind the slide and the likely questions.
-Open the deck in **Presenter View**. Report draft: `docs/CAPSTONE_REPORT.pdf` (90 pages; the guide's
+Open the deck in **Presenter View**. Report draft: `docs/CAPSTONE_REPORT.pdf` (91 pages; the guide's
 corrections incorporated on 8 Dec 2026, resubmission to her next). It stays out of the public GitHub
 repo until the PESU plagiarism check. Cheat sheets: `docs/CHEAT_SHEETS.pdf`, one page each.
 
@@ -90,7 +90,7 @@ past scores; no real child appears). Today's session is live and scored by the d
 **Before the review — checklist**
 - [ ] **Guide first (all):** show the PPT and the complete report draft (`docs/CAPSTONE_REPORT.pdf`)
       to Prof. Sawant, incorporate her corrections, rebuild both, and get her approval *before* the
-      slot. Done: her corrections incorporated in the report, rebuilt 8 Dec 2026 (90 pages, condensed from 157); deck
+      slot. Done: her corrections incorporated in the report, rebuilt 8 Dec 2026 (91 pages, condensed from 157); deck
       rebuilt 8 Dec 2026. Next: resubmission to her. On slide 4 (row 6) and slide 34, say exactly
       where it stands on the day. Never claim an approval she has not given.
 - [ ] **Slide 4, Suggestions from Review 2:** row 7 is the panel's Gemini Nano remark. If anyone

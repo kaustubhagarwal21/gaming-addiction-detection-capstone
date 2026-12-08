@@ -932,7 +932,7 @@ def setup_styles(doc):
     para_style(doc, 'Table Header', size=TABLE_PT, bold=True, align=C, before=2, after=2,
                keep_next=True)
     para_style(doc, 'Spacer', size=6, align=L)
-    para_style(doc, 'Reference', align=L, after=6, line=1.15, left=1.1, first=-1.1,
+    para_style(doc, 'Reference', align=J, after=6, line=1.5, left=1.1, first=-1.1,
                tabs=[(1.1, TL, NO)])
     para_style(doc, 'List Item 1', align=J, after=3, line=1.5, left=1.0, first=-0.5,
                tabs=[(1.0, TL, NO)])
@@ -1748,7 +1748,7 @@ def build(src, out, preview):
     title_page(doc)
     certificate_page(doc)
 
-    # -- section B: declaration .. list of tables, numbered i, ii, iii (footer centre)
+    # -- section B: declaration .. list of tables, unnumbered (guideline 21)
     sec = new_section(doc)
     page_numbering(sec, 'lowerRoman', 1)
     sec.different_first_page_header_footer = False
