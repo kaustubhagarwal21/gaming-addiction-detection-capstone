@@ -6,9 +6,9 @@
 `tools/build_pes_review3_deck.py` from `docs/review3/*.json`. **Everyone presents and is graded
 individually**, so each person presents the modules they own. Every slide's speaker notes start
 with `[Presenter: …]`, then what to say, the numbers behind the slide and the likely questions.
-Open the deck in **Presenter View**. Report draft: `docs/CAPSTONE_REPORT.pdf` (140 pages). It stays
-out of the public GitHub repo until the PESU plagiarism check. Cheat sheets: `docs/CHEAT_SHEETS.pdf`,
-one page each.
+Open the deck in **Presenter View**. Report draft: `docs/CAPSTONE_REPORT.pdf` (90 pages; the guide's
+corrections incorporated on 8 Dec 2026, resubmission to her next). It stays out of the public GitHub
+repo until the PESU plagiarism check. Cheat sheets: `docs/CHEAT_SHEETS.pdf`, one page each.
 
 **The project in one sentence (the same words from all four):** *"We built and deployed a screening
 system that shows parents how their child plays, not just how long: three models read play, chat
@@ -90,8 +90,9 @@ past scores; no real child appears). Today's session is live and scored by the d
 **Before the review — checklist**
 - [ ] **Guide first (all):** show the PPT and the complete report draft (`docs/CAPSTONE_REPORT.pdf`)
       to Prof. Sawant, incorporate her corrections, rebuild both, and get her approval *before* the
-      slot. On slide 4 (row 6) and slide 34, say exactly where it stands on the day. Never claim an
-      approval she has not given.
+      slot. Done: her corrections incorporated in the report, rebuilt 8 Dec 2026 (90 pages, condensed from 157); deck
+      rebuilt 8 Dec 2026. Next: resubmission to her. On slide 4 (row 6) and slide 34, say exactly
+      where it stands on the day. Never claim an approval she has not given.
 - [ ] **Slide 4, Suggestions from Review 2:** row 7 is the panel's Gemini Nano remark. If anyone
       recalls another remark, add a row in `docs/review3/10_abstract_suggestions.json` (the panel's
       words · feasibility · the slide that shows progress) and rebuild the deck.
@@ -137,8 +138,8 @@ past scores; no real child appears). Today's session is live and scored by the d
 | Why did the genre removal take until now? | Kanak (why remove it: Kaustubh) | Honestly, it slipped past the 19 Oct–2 Nov window and landed on 23 Nov, three weeks late: [team: reason]. It shipped as a versioned change: a stored score version, a one-time parent note, 8 new tests and a migration rehearsed on Postgres 16. |
 | Did you look into Gemini Nano, as suggested? | Khushee (accuracy and the test plan: Kaustubh) | The shared sentence below. Never claim Nano was tested on a phone. |
 | Where will you publish? | Kaustubh | IEEE COMPSAC 2027, Digital Health symposium (deadline 31 Jan 2027, decision 7 Apr), with the 6-page draft. Backup HealthCom 2027 (8 Jun); INDICON 2027 as a budget fallback; IEEE Access for a longer version. Health venues that expect ethics-committee approval are avoided for now. |
-| Plagiarism status of the report? | Kanak | Not checked yet [team: update if done]. The department checks plagiarism only at the PESU library (limit 15%), and we go after the guide's corrections. Until then the report stays out of the public repo. |
-| What changed since Review 2? | Vidisha | The genre weight is gone (score version 2, live since 23 Nov, one-time note to parents). We studied the panel's Gemini Nano question and built a full test plan (300 automated tests, 7 guards). We added ablations for every model and hyperparameter studies, drafted the 140-page report, re-synced both papers and chose COMPSAC. |
+| Plagiarism status of the report? | Kanak | Not checked yet [team: update if done]. The department checks plagiarism only at the PESU library (limit 15%). The guide's corrections went in on 8 Dec 2026, and we go after resubmitting the report to her. Until then the report stays out of the public repo. |
+| What changed since Review 2? | Vidisha | The genre weight is gone (score version 2, live since 23 Nov, one-time note to parents). We studied the panel's Gemini Nano question and built a full test plan (300 automated tests, 7 guards). We added ablations for every model and hyperparameter studies, wrote the 157-page report (the guide's corrections incorporated on 8 Dec 2026), re-synced both papers and chose COMPSAC. |
 
 **Same answer from all four:**
 - **Genre weight:** *"Done — removed on 23 Nov 2026. The served score is version 2, and parents

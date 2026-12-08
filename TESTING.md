@@ -175,9 +175,10 @@ signed release APKs from `android/*/app/build/outputs/apk/release/app-release.ap
 ### Device-metrics drill (quantified — run once per beta validation, ~20 min)
 
 Server-side latency/memory are measured (concurrency smoke; OOM-hardening), but
-**battery, app CPU/RAM and data usage have never been quantified on-device** —
-the 23-day pilot is viability evidence only. This drill closes that, with plain
-`adb` (USB debugging on; `adb devices` shows the phone):
+**app CPU/RAM and data usage were not quantified on-device before this drill** —
+the 23-day pilot is viability evidence only. (Battery attribution was not measurable
+in the 2026-08-18 USB run; a direct reading followed on 2026-12-07, below.) This drill
+closes that, with plain `adb` (USB debugging on; `adb devices` shows the phone):
 
 ```bash
 # 0. Baseline reset (phone unplugged after this, screen use minimal)
@@ -247,6 +248,17 @@ notification during the session.
 > recorded as an open finding. Practical bound: sessions end and the process is torn down,
 > so it never accumulates across sessions; within one long session it stays under the
 > 400 MB gate in single-STT mode.
+
+**2026-12-07 battery reading (child's phone unplugged, power saving on).** Read from Android's own
+battery screens; the screenshots are kept with the report sources (report §8.8,
+Figures 8.8–8.9). Child's phone unplugged and in Power saving mode, 7:27 pm → 8:28 pm:
+battery 50 % → 36 %, the day's battery use 21 % → 33 %. By 8:28 pm Android attributed
+Roblox 5.2 % (39 min on screen), Block Blast! 1.5 % (8 min), Sudoku 0.8 % (6 min) and the
+ChildApp (listed as "Gaming Detector") 0.8 %, up from 0.2 % at 7:27 pm — the same share as
+Sudoku and less than a sixth of Roblox's. Parent phone, 8:44 pm the same day: the ParentApp
+(listed as "Guardian") 0.7 % with 9 min on screen. One evening, one phone of each kind, so
+order of magnitude only; it complements the 2026-08-18 CPU proxy above, it does not
+replace it.
 
 - [ ] **Voice capture**: speak near the phone during the session → voice events +
       🎙️ STT lines appear (verified working on real hardware already).
