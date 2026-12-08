@@ -69,6 +69,9 @@ GUIDE = 'Prof. Shridevi Sawant'
 GUIDE_DESIGNATION = 'Associate Professor of Practice'
 PERIOD = 'August – Dec, 2026'          # wording of the title-page/certificate/declaration templates
 FOOTER_PERIOD = 'Aug – Dec 2026'       # wording the guidelines give for the running footer
+# Guideline 21: header and footer start from the Introduction chapter, and the department's
+# front-matter template carries no page numbers, so the front matter is left unnumbered.
+FRONT_PAGE_NUMBERS = False
 CHAPTER_LABEL = 'CHAPTER {n}'          # the p09 template prints 'CHAPTER-1'; change here if asked
 
 FRONT = [('ack', '00_acknowledgement.md'), ('abstract', '00_abstract.md')]
@@ -1752,7 +1755,8 @@ def build(src, out, preview):
     sec.header.is_linked_to_previous = False
     sec.footer.is_linked_to_previous = False
     fp = pformat(sec.footer.paragraphs[0], align=WD_ALIGN_PARAGRAPH.CENTER)
-    add_field(fp, 'PAGE', 'i', font=BODY_FONT, size=11)
+    if FRONT_PAGE_NUMBERS:
+        add_field(fp, 'PAGE', 'i', font=BODY_FONT, size=11)
     declaration_page(doc)
     front = {u.fname: u for u in units if u.kind == 'front'}
     abstract_words = 0
