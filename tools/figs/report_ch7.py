@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Flowcharts for Chapter 7 (Implementation) of the project report.
 
-Draws the four core algorithms of Section 7.8 as flowcharts, in the style of the
+Draws the four core algorithms of Section 7.7 as flowcharts, in the style of the
 Chapter 5 diagrams (tools/figs/report_ch5.py: same colours, fonts and arrow heads),
 and saves each as a 200-dpi PNG exactly 15 cm wide, so the report places it at 1:1
 scale and every label stays at 9 pt or larger:
@@ -245,7 +245,7 @@ def fig_workflow():
     tag(ax, A + 0.32, ga.bottom[1] - 0.22, 'Yes')
 
     # spine: a session is open
-    tracked = decision(ax, B, 13.75, 4.6, 1.6, ['fg is the', 'tracked game?'], PHONE)
+    tracked = decision(ax, B, 13.75, 4.7, 1.75, ['In the tracked', 'game, unlocked?'], PHONE)
     flow(ax, sess.bottom, tracked.top)
     tag(ax, B + 0.34, sess.bottom[1] - 0.24, 'Yes')
 
@@ -263,9 +263,10 @@ def fig_workflow():
     grace = decision(ax, B, 10.2, 5.6, 1.7, ['Another game, or', 'grace time over?'], PHONE)
     flow(ax, tracked.bottom, grace.top)
     tag(ax, B + 0.32, tracked.bottom[1] - 0.24, 'No')
-    note(ax, C + 0.15, 9.75, 'grace time: 20 s, or 120 s while a\n'
-                             'sign-in, store or browser screen\n'
-                             'that the game opened is in front')
+    note(ax, C + 0.15, 9.7, 'grace time: 20 s, or 120 s while a\n'
+                            'sign-in, store or browser screen\n'
+                            'is in front; a locked screen\n'
+                            'counts as away from the game')
 
     # loop-backs: left channel (no game / session started / still in grace)
     flow(ax, ga.left, (EDGE_L, ga.cy), end=False)
@@ -340,10 +341,10 @@ def fig_behaviour():
                                     ('mean duration and mean break', 'note')],
                  SERVER, bold_first=True)
     flow(ax, snap.bottom, feats.top)
-    scale = step(ax, X, 7.4, 9.6, ['x = feature_scaler.transform(features)'], SERVER)
+    scale = step(ax, X, 7.4, 9.6, ['Scale the ten features with the fitted StandardScaler: x'], SERVER)
     flow(ax, feats.bottom, scale.top)
-    proba = step(ax, X, 6.15, 9.6, ['p_low, p_some, p_high =',
-                                    'behavior_calibrated.predict_proba(x)  (isotonic layer)'],
+    proba = step(ax, X, 6.15, 9.6, ['The calibrated random forest (isotonic layer) gives',
+                                    'the class probabilities p_low, p_some and p_high'],
                  SERVER)
     flow(ax, scale.bottom, proba.top)
     b = step(ax, X, 4.8, 9.6, ['b = 0.5 × p_some + 1.0 × p_high,  0 ≤ b ≤ 1'], SERVER)
@@ -372,9 +373,8 @@ def fig_chat():
                   bold_first=True)
     valid = decision(ax, X, 17.75, 3.4, 1.3, ['Line valid?'], SERVER)
     flow(ax, st.bottom, valid.top)
-    rej = terminal(ax, R, 17.75, 5.9, ['Reject the line', 'empty, over 2,000 characters,',
-                                       'or a source other than keyboard,',
-                                       'ime_keystroke, ocr or voice_stt'], SERVER,
+    rej = terminal(ax, R, 17.75, 5.6, ['Reject the line', 'empty, over 2,000 characters,',
+                                       'or an unknown source label'], SERVER,
                    bold_first=True)
     flow(ax, valid.right, rej.left)
     tag(ax, valid.right[0] + 0.3, valid.cy + 0.22, 'No')
@@ -469,30 +469,32 @@ def fig_voice():
     tag(ax, X + 0.32, quiet.bottom[1] - 0.22, 'No')
     gate = decision(ax, X, 10.55, 4.6, 1.5, ['r below the', 'speech gate?'], SERVER)
     flow(ax, vad.bottom, gate.top)
-    none = step(ax, R, 12.5, 4.0, ['emotion = none:', 'missing voice,', 'not a neutral tone'],
-                SERVER)
+    none = step(ax, R, 12.5, 4.0, ['Rejected clip:', 'capture_valid = 0,',
+                                   'left out of the score', '(missing voice, not',
+                                   'a neutral tone)'], SERVER)
     flow(ax, quiet.right, (R, quiet.cy), none.top)
     tag(ax, quiet.right[0] + 0.3, quiet.cy + 0.22, 'Yes')
     flow(ax, gate.right, (R - 0.9, gate.cy), (R - 0.9, none.bottom[1]))
     tag(ax, gate.right[0] + 0.3, gate.cy + 0.22, 'Yes')
     feats = step(ax, X, 8.55, 8.6, ['f = 36 acoustic features (MFCC, pitch, energy, spectrum)',
-                                    'p = voice_model.predict_proba(f) over',
+                                    "p = the voice model's probability of each emotion:",
                                     'angry, excited, frustrated and neutral'], SERVER)
     flow(ax, gate.bottom, feats.top)
     tag(ax, X + 0.32, gate.bottom[1] - 0.22, 'No')
-    va = step(ax, X, 6.0, 8.6, ['words = voice_stt lines of sid from the last 20 s',
+    va = step(ax, X, 6.0, 8.6, ['words = up to 5 voice_stt lines of sid from the last 20 s',
                                 'arousal = expected arousal under p',
                                 'valence = weighted mean of tone valence (0.4),',
                                 'word valence and −toxicity of the words',
                                 'emotion = class nearest to (valence, arousal);',
                                 'intensity = max(p)'], SERVER)
     flow(ax, feats.bottom, va.top)
-    store = step(ax, X, 3.75, 8.6, ['Delete the WAV; store emotion, intensity, p',
-                                    'and capture_valid'], SERVER)
+    store = step(ax, X, 3.75, 8.6, ['Delete the WAV; store the clip: emotion,',
+                                    'intensity, p and capture_valid'], SERVER)
     flow(ax, va.bottom, store.top)
     flow(ax, (R + 0.9, none.bottom[1]), (R + 0.9, store.cy), store.right)
-    rescore = step(ax, X, 2.35, 8.6, ['Re-score sid: live at most every 8 s;',
-                                      'a closed session through the late re-score'], SERVER)
+    rescore = step(ax, X, 2.35, 8.6, ['Valid clips only: re-score sid, live at most',
+                                      'every 8 s; closed sessions via the late re-score'],
+                   SERVER)
     flow(ax, store.bottom, rescore.top)
     ret = terminal(ax, X, 0.8, 8.6, ['run_prediction: v = mean over valid',
                                      'clips of VOICE_RISK[emotion] × intensity',

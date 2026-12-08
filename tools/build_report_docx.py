@@ -9,7 +9,7 @@
 Sources (one Markdown-like file per chapter, format in docs/report/README.md):
     00_acknowledgement.md, 00_abstract.md            front matter
     01_introduction.md ... 09_conclusion.md          chapters 1-9
-    appendix_a_abbreviations.md, appendix_b_user_manual.md
+    appendix_a_abbreviations.md, appendix_b_user_manual.md, appendix_c_survey.md
     references.json (+ references_extra_*.json)      bibliography, IEEE plain text
 
 Output: docs/CAPSTONE_REPORT.docx laid out as the department asks (A4, 2 cm margins,
